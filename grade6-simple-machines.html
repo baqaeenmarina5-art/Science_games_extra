@@ -1,0 +1,577 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مغامرة الآلات البسيطة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* Layout: a workshop bench. Sticky station rail on top, one lab panel at a time, blueprint-grid canvases. */
+:root{
+  --bg:#edf2f4; --paper:#ffffff; --ink:#11303d; --muted:#4e6773; --line:#c7d5dc;
+  --accent:#d9531e; --accent-ink:#ffffff; --teal:#0b7782; --gold:#e9a920;
+  --good:#1b7f48; --bad:#b83232; --tint:#e3edf1; --grid:rgba(17,48,61,.07);
+  --f-display:'Reem Kufi','Cairo',system-ui,sans-serif; --f-body:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1920; --paper:#13252d; --ink:#e7f0f3; --muted:#9bb4be; --line:#264451;
+  --accent:#ff7d47; --accent-ink:#1a0d06; --teal:#45c4cf; --gold:#f5c04e;
+  --good:#4cc27f; --bad:#ff8080; --tint:#1a303a; --grid:rgba(231,240,243,.07); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1920; --paper:#13252d; --ink:#e7f0f3; --muted:#9bb4be; --line:#264451;
+  --accent:#ff7d47; --accent-ink:#1a0d06; --teal:#45c4cf; --gold:#f5c04e;
+  --good:#4cc27f; --bad:#ff8080; --tint:#1a303a; --grid:rgba(231,240,243,.07); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.75;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+#app{max-width:880px;margin:0 auto}
+button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:2px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-left,0px)) 8px}
+.bar{max-width:880px;margin:0 auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.brand{font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--ink);white-space:nowrap}
+.stars{font-weight:700;color:var(--gold);font-size:1rem;white-space:nowrap}
+.rail{max-width:880px;margin:6px auto 0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.rail button{flex:0 0 auto;border:2px solid var(--line);background:var(--tint);border-radius:999px;padding:2px 14px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.rail button[aria-current="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.rail button.done::after{content:" ✓";color:var(--good);font-weight:800}
+.rail button[aria-current="true"].done::after{color:var(--gold)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.3;text-wrap:balance;margin:0}
+.hero{padding:22px 0 8px}
+.hero h1{font-size:clamp(1.8rem,6vw,2.7rem)}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:60ch}
+.tag{display:inline-block;font-weight:700;font-size:.82rem;letter-spacing:.04em;background:var(--accent);color:var(--accent-ink);padding:0 10px;border-radius:4px}
+section.st{padding-top:18px;display:flex;flex-direction:column;gap:16px}
+section.st>h2{font-size:1.6rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card h3{font-size:1.15rem;margin-bottom:4px}
+.card p{margin:4px 0}
+.key{border-color:var(--teal);background:var(--tint)}
+.term{background:color-mix(in srgb,var(--gold) 45%,transparent);padding:0 4px;border-radius:3px;font-weight:700}
+.en{font-family:var(--f-body);direction:ltr;unicode-bidi:isolate;font-weight:600;color:var(--teal)}
+.formula{font-family:var(--f-display);font-size:1.3rem;text-align:center;padding:8px;background:var(--tint);border-radius:8px;direction:ltr;unicode-bidi:isolate;margin:8px 0}
+.lab{background:var(--paper);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lab .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:4px 14px;font-weight:700;font-size:.9rem}
+.canvas{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;padding:6px}
+.canvas svg{display:block;width:100%;height:auto;max-height:340px;direction:ltr}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:12px 16px;border-top:2px dashed var(--line)}
+.ctrl label{font-weight:600;display:flex;flex-direction:column;gap:0;min-width:180px;flex:1 1 200px}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:0 16px 14px}
+.read div{background:var(--tint);border-radius:8px;padding:6px 10px;min-width:0}
+.read b{display:block;font-family:var(--f-display);font-size:1.35rem;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.read span{font-size:.82rem;color:var(--muted);font-weight:600}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:8px;padding:4px 16px;font-weight:700}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:hover{transform:translateY(-1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{border:2px solid var(--line);background:var(--paper);border-radius:8px;padding:2px 12px;font-weight:600}
+.tools button[aria-pressed="true"]{border-color:var(--teal);background:var(--teal);color:var(--paper)}
+.ctrl label>span:not(#lD){direction:ltr;unicode-bidi:isolate;display:inline-block;text-align:start}
+.note{font-weight:600;min-height:1.7em;padding:0 16px 12px}
+.ok{color:var(--good)}.no{color:var(--bad)}
+.think{border:2px solid var(--accent);border-radius:10px;background:var(--paper);overflow:hidden}
+.think>h3{background:var(--accent);color:var(--accent-ink);padding:4px 16px;font-size:1.1rem}
+.q{padding:14px 16px;border-top:2px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q p{margin:0 0 8px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{text-align:start;border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 12px;font-weight:600}
+.opt:hover:not([disabled]){border-color:var(--ink)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--paper))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,var(--paper))}
+.fb{margin-top:8px;font-weight:600;min-height:1.6em}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.chips button{border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;text-align:start;font-weight:700}
+.chips button small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;line-height:1.4}
+.chips button:hover{border-color:var(--accent)}
+.numin{width:7em;font:inherit;font-weight:700;padding:4px 8px;border:2px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);direction:ltr;text-align:center}
+.prog{height:10px;background:var(--tint);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.big{font-family:var(--f-display);font-size:3rem;line-height:1.1;color:var(--accent)}
+.steps{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;direction:rtl}
+.steps li{background:var(--tint);border-radius:6px;padding:2px 10px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div id="app" dir="rtl" lang="ar">
+<header class="top">
+  <div class="bar"><div class="brand">ورشة الآلات البسيطة</div><div class="stars" id="starBox" aria-live="polite">★ 0</div></div>
+  <nav class="rail" id="rail" aria-label="محطات الدرس"></nav>
+</header>
+
+<section class="hero">
+  <span class="tag">العلوم · الصف السادس · الدرس الثاني</span>
+  <h1>مغامرة الآلات البسيطة</h1>
+  <p>ادخل الورشة، جرّب كل آلة بيدك، وتعلّم كيف تجعل الشغل أسهل.</p>
+  <p style="font-weight:700;color:var(--teal);margin-top:10px">إعداد المعلمة: مارينا البقاعين</p>
+</section>
+
+<!-- المحطة 0 -->
+<section class="st" id="st-intro">
+  <h2>تحدي الصخرة</h2>
+  <div class="lab">
+    <div class="cap"><span>صخرة وزنها 300 N</span><span>المقاومة</span></div>
+    <div class="canvas"><svg viewBox="0 0 640 260" role="img" aria-label="صخرة وسهمان للقوة">
+      <line x1="0" y1="230" x2="640" y2="230" style="stroke:var(--ink);stroke-width:4"/>
+      <g id="rockG"><path d="M250 230 L262 178 L300 158 L350 164 L384 196 L392 230 Z" style="fill:var(--muted);stroke:var(--ink);stroke-width:3"/>
+        <path d="M280 190 L310 176 M340 182 L362 204" style="stroke:var(--paper);stroke-width:3;fill:none;opacity:.6"/></g>
+      <g id="arDown"><line id="arDownL" x1="470" y1="60" x2="470" y2="200" style="stroke:var(--bad);stroke-width:8"/><path d="M456 192 L470 218 L484 192 Z" style="fill:var(--bad)"/>
+        <text x="540" y="130" text-anchor="middle" style="fill:var(--bad);font:700 24px Cairo,sans-serif" direction="rtl">المقاومة 300 N</text></g>
+      <g id="arUp"><line id="arUpL" x1="170" y1="220" x2="170" y2="120" style="stroke:var(--teal);stroke-width:8"/><path id="arUpH" d="M156 128 L170 100 L184 128 Z" style="fill:var(--teal)"/>
+        <text id="arUpT" x="170" y="30" text-anchor="middle" style="fill:var(--teal);font:700 24px Cairo,sans-serif" direction="rtl">القوة بعد الآلة</text></g>
+    </svg></div>
+    <div class="ctrl">
+      <label>قوتك (القوة المؤثرة): <span id="iE">100 N</span><input type="range" id="rE" min="20" max="300" step="10" value="100"></label>
+      <div><div style="font-weight:600;margin-bottom:4px">اختر آلتك</div><div class="tools" id="toolBtns"></div></div>
+      <button class="btn pri" id="lift">ارفع الصخرة</button>
+    </div>
+    <div class="read"><div><span>الفائدة الآلية</span><b id="iMA">1</b></div><div><span>القوة اللازمة</span><b id="iNeed">300 N</b></div></div>
+    <div class="note" id="iMsg">حرّك قوتك واختر آلة ثم اضغط «ارفع الصخرة».</div>
+  </div>
+  <div class="card key">
+    <h3>الفكرة الرئيسة</h3>
+    <p>تُعرَّف <span class="term">الآلة البسيطة</span> <span class="en">Simple Machine</span> بأنها أداة تعمل على تغيير مقدار القوة اللازمة لبذل الشغل أو اتجاهها أو الاثنين معًا. وتكمن فائدتها في أنها تجعل إنجاز الشغل أسهل.</p>
+    <p>عندما أقسم المقاومة على القوة أجد ما يعرف بـ<span class="term">الفائدة الآلية</span> <span class="en">Mechanical Advantage</span>. فإذا كانت فائدة آلة (2) فهذا يعني أنها تضاعف قوتي مرتين، فتتغلب على مقاومة مقدارها ضعف القوة التي أبذلها.</p>
+    <div class="formula">MA = R ÷ E</div>
+  </div>
+  <div class="card">
+    <h3>أنواع الآلات البسيطة</h3>
+    <p>اضغط على نوع لتذهب إلى محطته.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="think" id="think-intro"></div>
+  <div class="nav"><span></span><button class="btn pri" data-go="lever">المحطة التالية: الرافعة ←</button></div>
+</section>
+
+<!-- المحطة 1 -->
+<section class="st" id="st-lever" hidden>
+  <h2>الرافعة</h2>
+  <div class="card key"><p>ساق تدور حول نقطة ثابتة تسمى <span class="term">نقطة الارتكاز</span>. الرافعة من أبسط الآلات التي استخدمها الإنسان منذ القدم لمساعدته على رفع الأجسام الثقيلة. يسمى وزن الحجر «<b>المقاومة</b>»، وتسمى القوة اللازمة لتحريك الرافعة «<b>القوة المؤثرة</b>».</p></div>
+  <div class="lab">
+    <div class="cap"><span>مختبر الرافعة</span><span>المقاومة = 300 N</span></div>
+    <div class="canvas"><svg viewBox="0 0 640 280" role="img" aria-label="رافعة ترفع حجرا">
+      <line x1="0" y1="250" x2="640" y2="250" style="stroke:var(--ink);stroke-width:4"/>
+      <g id="leverG"><rect x="60" y="-7" width="520" height="14" rx="5" style="fill:var(--gold);stroke:var(--ink);stroke-width:3" transform="translate(0 200)"/>
+        <g id="stoneG"><path d="M70 193 L78 160 L108 146 L142 152 L160 178 L165 193 Z" style="fill:var(--muted);stroke:var(--ink);stroke-width:3"/></g></g>
+      <path id="fulc" d="M0 0 L-24 44 L24 44 Z" style="fill:var(--accent);stroke:var(--ink);stroke-width:3"/>
+      <g id="eArrow" style="cursor:pointer"><line id="eL" x1="540" y1="100" x2="540" y2="160" style="stroke:var(--teal);stroke-width:8"/><path d="M526 152 L540 180 L554 152 Z" style="fill:var(--teal)"/></g>
+      <g style="font:700 21px Cairo,sans-serif" direction="rtl">
+        <text id="tR" x="118" y="86" text-anchor="middle" style="fill:var(--bad)">المقاومة</text>
+        <text id="tF" x="320" y="276" text-anchor="middle" style="fill:var(--accent)">نقطة الارتكاز</text>
+        <text x="540" y="86" text-anchor="middle" style="fill:var(--teal)">القوة المؤثرة</text></g>
+    </svg></div>
+    <div class="ctrl">
+      <label>موضع نقطة الارتكاز: <span id="lD">على بُعد 120 cm من الحجر</span><input type="range" id="rD" min="0" max="4" step="1" value="2"></label>
+      <label>القوة التي تبذلها: <span id="lE">80 N</span><input type="range" id="rLE" min="20" max="300" step="10" value="80"></label>
+      <button class="btn pri" id="lvPress">اضغط الرافعة</button>
+    </div>
+    <div class="read"><div><span>الفائدة الآلية</span><b id="lMA">3</b></div><div><span>القوة اللازمة</span><b id="lNeed">100 N</b></div><div><span>قوتك</span><b id="lYou">80 N</b></div></div>
+    <div class="note" id="lMsg">قرّب نقطة الارتكاز من الحجر وشاهد ماذا يحدث للقوة اللازمة.</div>
+  </div>
+  <div class="think" id="think-lever"></div>
+  <div class="nav"><button class="btn" data-go="intro">→ السابق</button><button class="btn pri" data-go="ramp">المحطة التالية: المستوى المائل ←</button></div>
+</section>
+
+<!-- المحطة 2 -->
+<section class="st" id="st-ramp" hidden>
+  <h2>المستوى المائل</h2>
+  <div class="card key"><p><span class="term">المستوى المائل</span> سطح مستوٍ أحد طرفيه مرتفع بالنسبة إلى الطرف الآخر، يُستخدم في تطبيقات عدة، منها نقل الأجسام الثقيلة؛ فتحريك الأثاث على المستوى المائل أسهل من رفعه رأسيًّا.</p>
+  <p>لرفع جسم وزنه (300 N) رأسيًّا إلى ارتفاع (1 m) يلزم قوة مقدارها (300 N). أما عند استخدام مستوى مائل أملس طوله (3 m)، وبإهمال قوى الاحتكاك، فإن القوة اللازمة لدفع الجسم نفسه تساوي (100 N). القوة قلّت إلى الثلث، أما المسافة فزادت ثلاث مرات.</p></div>
+  <div class="lab">
+    <div class="cap"><span>مختبر المستوى المائل</span><span>الجسم 300 N · الارتفاع 1 m</span></div>
+    <div class="canvas"><svg viewBox="0 0 700 250" role="img" aria-label="مستوى مائل وصندوق">
+      <polygon id="rampP" points="0,0" style="fill:var(--gold);stroke:var(--ink);stroke-width:3"/>
+      <rect x="640" y="0" width="60" height="1" id="wallR" style="fill:var(--tint);stroke:var(--ink);stroke-width:3"/>
+      <g id="boxG"><rect x="-22" y="-44" width="44" height="44" style="fill:var(--accent);stroke:var(--ink);stroke-width:3"/></g>
+      <g id="rampArrow"><line id="raL" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--teal);stroke-width:7"/><path id="raH" d="" style="fill:var(--teal)"/></g>
+      <text id="rampTxt" x="350" y="240" text-anchor="middle" style="fill:var(--ink);font:700 22px Cairo,sans-serif" direction="rtl"></text>
+    </svg></div>
+    <div class="ctrl">
+      <label>طول المستوى (l): <span id="rlL">3 m</span><input type="range" id="rl" min="1.5" max="6" step="0.5" value="3"></label>
+      <button class="btn pri" id="rampGo">ادفع الصندوق</button>
+    </div>
+    <div class="read"><div><span>الفائدة الآلية IMA = l ÷ h</span><b id="rIMA">3</b></div><div><span>القوة اللازمة</span><b id="rF">100 N</b></div><div><span>الشغل (القوة × المسافة)</span><b id="rW">300 J</b></div></div>
+    <div class="note" id="rMsg">كلما زاد طول المستوى قلّت القوة، والشغل يبقى نفسه.</div>
+  </div>
+  <div class="card key">
+    <h3>الفائدة الآلية للمستوى المائل</h3>
+    <p>بإهمال الاحتكاك، تُحسب الفائدة الآلية المثالية <span class="en">(IMA)</span> بقسمة طول المستوى (l) على ارتفاعه (h):</p>
+    <div class="formula">IMA = l ÷ h</div>
+    <p><b>مثال:</b> مستوى مائل أملس طوله 1.5 m وارتفاعه 60 cm. احسب فائدته الآلية.</p>
+    <p>أعبّر عن الطول والارتفاع بالوحدة نفسها: l = 1.5 × 100 = 150 cm، ثم IMA = 150 ÷ 60 = <b>2.5</b></p>
+  </div>
+  <div class="lab">
+    <div class="cap"><span>احسب بنفسك</span><span>غيّر الأرقام</span></div>
+    <div class="ctrl">
+      <label>الطول l (بالمتر): <input class="numin" id="cL" type="number" value="1.5" min="0.1" step="0.1" inputmode="decimal"></label>
+      <label>الارتفاع h (بالسنتيمتر): <input class="numin" id="cH" type="number" value="60" min="1" step="1" inputmode="decimal"></label>
+    </div>
+    <ul class="steps" style="padding:0 16px 14px" id="cSteps"></ul>
+  </div>
+  <div class="think" id="think-ramp"></div>
+  <div class="nav"><button class="btn" data-go="lever">→ السابق</button><button class="btn pri" data-go="pulley">المحطة التالية: البكرة ←</button></div>
+</section>
+
+<!-- المحطة 3 -->
+<section class="st" id="st-pulley" hidden>
+  <h2>البكرة</h2>
+  <div class="card key"><p><span class="term">البكرة</span> عجلة محيطها غائر، يلف حولها حبل أو سلك قوي، وهي قابلة للدوران حول محور، مثل النوع الموجود في سارية العلم. تعمل البكرة الثابتة على تغيير اتجاه القوة؛ إذ يربط الجسم المراد رفعه بأحد طرفي الحبل، ويسحب الطرف الآخر إلى الأسفل.</p></div>
+  <div class="lab">
+    <div class="cap"><span>مختبر البكرة الثابتة</span><span>الثقل 150 N</span></div>
+    <div class="canvas"><svg viewBox="0 0 640 300" role="img" aria-label="بكرة ثابتة وثقل">
+      <rect x="180" y="10" width="280" height="10" style="fill:var(--ink)"/><line x1="320" y1="20" x2="320" y2="40" style="stroke:var(--ink);stroke-width:5"/>
+      <circle cx="320" cy="76" r="38" style="fill:var(--tint);stroke:var(--ink);stroke-width:5"/><circle cx="320" cy="76" r="7" style="fill:var(--ink)"/>
+      <line id="pRopeL" x1="282" y1="76" x2="282" y2="200" style="stroke:var(--accent);stroke-width:5"/>
+      <line id="pRopeR" x1="358" y1="76" x2="358" y2="140" style="stroke:var(--accent);stroke-width:5"/>
+      <g id="pW"><rect x="250" y="200" width="64" height="52" style="fill:var(--ink)"/><text x="282" y="233" text-anchor="middle" style="fill:var(--paper);font:700 22px Cairo,sans-serif">150 N</text></g>
+      <g id="pScale"><rect x="344" y="140" width="28" height="60" rx="5" style="fill:var(--paper);stroke:var(--teal);stroke-width:4"/><text id="pRead" x="358" y="176" text-anchor="middle" style="fill:var(--teal);font:700 17px Cairo,sans-serif">0 N</text></g>
+      <g id="pArrow"><line id="paL" x1="440" y1="130" x2="440" y2="200" style="stroke:var(--teal);stroke-width:8"/><path id="paH" d="M426 192 L440 220 L454 192 Z" style="fill:var(--teal)"/></g>
+      <text x="530" y="170" text-anchor="middle" style="fill:var(--teal);font:700 22px Cairo,sans-serif" direction="rtl">اسحب للأسفل</text>
+      <text x="80" y="150" text-anchor="middle" style="fill:var(--bad);font:700 22px Cairo,sans-serif" direction="rtl">الثقل يرتفع</text>
+      <line x1="150" y1="250" x2="150" y2="150" style="stroke:var(--bad);stroke-width:6"/><path d="M138 158 L150 132 L162 158 Z" style="fill:var(--bad)"/>
+    </svg></div>
+    <div class="ctrl">
+      <label>اسحب الحبل: <span id="plL">0%</span><input type="range" id="rp" min="0" max="100" step="1" value="0"></label>
+    </div>
+    <div class="read"><div><span>قراءة الميزان النابضي</span><b id="pF">150 N</b></div><div><span>ارتفاع الثقل</span><b id="pH">0 cm</b></div><div><span>الفائدة الآلية</span><b>1</b></div></div>
+    <div class="note" id="pMsg">اسحب الحبل للأسفل وشاهد الثقل يصعد. القوة لم تقل، لكن اتجاهها تغيّر.</div>
+  </div>
+  <div class="card"><p>بإهمال الاحتكاك بين البكرة والحبل، فإن القوة اللازمة لرفع جسم وزنه (150 N) إلى الأعلى تتطلب شدّ الحبل إلى الأسفل بقوة مقدارها (150 N). وميزة البكرة الثابتة أنها <b>تغيّر اتجاه القوة</b>؛ لأن شدّ الحبل إلى الأسفل أسهل من شدّه إلى الأعلى.</p></div>
+  <div class="think" id="think-pulley"></div>
+  <div class="nav"><button class="btn" data-go="ramp">→ السابق</button><button class="btn pri" data-go="wheel">المحطة التالية: العجلة والمحور ←</button></div>
+</section>
+
+<!-- المحطة 4 -->
+<section class="st" id="st-wheel" hidden>
+  <h2>العجلة ومحور الدوران</h2>
+  <div class="card key"><p><span class="term">العجلة</span> متصلة بعمود صلب يمر في مركزها هو <span class="term">المحور</span>، يدوران معًا في الاتجاه نفسه. تستخدم العجلة والمحور بطرائق مختلفة؛ فمثلًا يؤدي دوران المحور في الدراجة الهوائية إلى دوران العجلة. ولأن العجلة أكبر من المحور فإن دورانه لمسافة صغيرة يقابله دوران العجلة لمسافة كبيرة.</p></div>
+  <div class="lab">
+    <div class="cap"><span>مختبر الدراجة</span><span>نصف قطر المحور 3 cm · العجلة 12 cm</span></div>
+    <div class="canvas"><svg viewBox="0 0 640 300" role="img" aria-label="عجلة ومحور">
+      <g transform="translate(320 150)">
+        <g id="wheelG"><circle r="120" style="fill:none;stroke:var(--ink);stroke-width:10"/><circle r="120" style="fill:none;stroke:var(--tint);stroke-width:2"/>
+          <g id="spokes"></g><circle cx="0" cy="-120" r="9" style="fill:var(--bad)"/><circle r="36" style="fill:var(--gold);stroke:var(--ink);stroke-width:4"/><circle cx="0" cy="-36" r="6" style="fill:var(--teal)"/></g>
+      </g>
+      <text x="320" y="294" text-anchor="middle" style="fill:var(--bad);font:700 20px Cairo,sans-serif" direction="rtl">النقطة الحمراء على العجلة، والزرقاء على المحور</text>
+    </svg></div>
+    <div class="ctrl">
+      <label>لفّ المحور: <span id="wL">0°</span><input type="range" id="rw" min="0" max="720" step="5" value="90"></label>
+    </div>
+    <div class="read"><div><span>مسافة النقطة الزرقاء (المحور)</span><b id="wA">4.7 cm</b></div><div><span>مسافة النقطة الحمراء (العجلة)</span><b id="wB">18.8 cm</b></div><div><span>النسبة بين المسافتين</span><b>× 4</b></div></div>
+    <div class="note">الدورة الواحدة: العجلة تقطع مسافة أكبر لأن نصف قطرها أكبر.</div>
+  </div>
+  <div class="lab">
+    <div class="cap"><span>التروس</span><span>تنقل الحركة من قرص إلى آخر</span></div>
+    <div class="canvas"><svg viewBox="0 0 640 260" role="img" aria-label="ترسان متعشقان"><g id="gearA"></g><g id="gearB"></g></svg></div>
+    <div class="ctrl"><label>أدر الترس الكبير: <span id="gL">0°</span><input type="range" id="rg" min="0" max="720" step="5" value="0"></label></div>
+    <div class="note" id="gMsg">لاحظ أن الترسين يدوران في اتجاهين متعاكسين، والصغير أسرع.</div>
+  </div>
+  <div class="card"><p><b>التروس</b> مثال آخر على العجلة والمحور، وفيها تستخدم أقراص مسننة كي تنقل الحركة من قرص إلى آخر، مثل مسننات الساعة.</p></div>
+  <div class="think" id="think-wheel"></div>
+  <div class="nav"><button class="btn" data-go="pulley">→ السابق</button><button class="btn pri" data-go="quiz">إلى الاختبار النهائي ←</button></div>
+</section>
+
+<!-- الاختبار -->
+<section class="st" id="st-quiz" hidden>
+  <h2>الاختبار النهائي</h2>
+  <div class="card" id="quizBox"></div>
+</section>
+<footer style="margin-top:28px;padding-top:14px;border-top:2px solid var(--line);text-align:center;color:var(--muted);font-weight:600">إعداد المعلمة مارينا البقاعين · العلوم للصف السادس</footer>
+</div>
+<script>
+(function(){
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+const fmt=n=>String(Math.round(n*100)/100);
+const ST=[['intro','المدخل'],['lever','الرافعة'],['ramp','المستوى المائل'],['pulley','البكرة'],['wheel','العجلة والمحور'],['quiz','الاختبار']];
+let stars=0;const done={};
+const tw={};
+function tween(key,from,to,ms,fn,end){const my=(tw[key]||0)+1;tw[key]=my;const t0=performance.now();
+  (function f(t){if(tw[key]!==my)return;const k=Math.min(1,(t-t0)/ms);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;fn(from+(to-from)*e);if(k<1)requestAnimationFrame(f);else if(end)end()})(t0)}
+function stop(key){tw[key]=(tw[key]||0)+1}
+
+/* ---------- navigation ---------- */
+const rail=$('rail');
+ST.forEach(([id,t])=>{const b=document.createElement('button');b.textContent=t;b.dataset.go=id;b.id='rb-'+id;rail.appendChild(b)});
+function show(id){
+  if(!ST.some(s=>s[0]===id))id='intro';
+  ST.forEach(([k])=>{$('st-'+k).hidden=(k!==id);const b=$('rb-'+k);b.setAttribute('aria-current',k===id?'true':'false')});
+  try{if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}catch(e){}
+  window.scrollTo({top:0});
+  const cur=$('rb-'+id);if(cur&&cur.scrollIntoView)cur.scrollIntoView({inline:'center',block:'nearest'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* ---------- stars + think questions ---------- */
+const THINK={
+intro:[
+ {q:'آلة بسيطة فائدتها الآلية (3). ماذا يعني ذلك؟',o:['تضاعف قوتي ثلاث مرات، فأتغلب على مقاومة تساوي ثلاثة أمثال قوتي','تجعل الجسم أخفّ بثلاث مرات','تقلل الشغل إلى الثلث','تزيد المسافة ثلاث مرات فقط'],a:0,e:'الفائدة الآلية = المقاومة ÷ القوة المؤثرة = 3.'},
+ {q:'أي مما يأتي ليس من الآلات البسيطة؟',o:['المستوى المائل','البكرة','محرك السيارة','الرافعة'],a:2,e:'محرك السيارة جهاز مركّب من أجزاء كثيرة، أما الباقي فآلات بسيطة.'}],
+lever:[
+ {q:'في الرافعة، ماذا نسمّي وزن الحجر المراد رفعه؟',o:['المقاومة','القوة المؤثرة','نقطة الارتكاز','الفائدة الآلية'],a:0,e:'وزن الحجر هو المقاومة، والقوة التي نبذلها هي القوة المؤثرة.'},
+ {q:'قرّبنا نقطة الارتكاز من الحجر. ماذا حدث للقوة اللازمة لرفعه؟',o:['قلّت','زادت','لم تتغير','أصبحت صفرًا'],a:0,e:'كلما قرُبت نقطة الارتكاز من الحجر زادت الفائدة الآلية فقلّت القوة اللازمة.'}],
+ramp:[
+ {q:'أتحقّق: أقارن بين رفع جسم رأسيًّا ورفعه بمستوى مائل أملس إلى الارتفاع نفسه، من حيث القوة والشغل.',o:['القوة أقل على المستوى المائل، والشغل المبذول نفسه','القوة نفسها، والشغل أقل على المائل','القوة أقل والشغل أقل على المائل','القوة أكبر والشغل أكبر على المائل'],a:0,e:'المستوى المائل يقلل القوة لكنه يزيد المسافة، فيبقى الشغل نفسه.'},
+ {q:'مستوى مائل أملس طوله 2 m وارتفاعه 50 cm. ما فائدته الآلية؟',o:['4','40','0.25','1.5'],a:0,e:'نحوّل الطول: 2 × 100 = 200 cm، ثم IMA = 200 ÷ 50 = 4.'}],
+pulley:[
+ {q:'ما ميزة البكرة الثابتة؟',o:['تغيّر اتجاه القوة','تقلل القوة إلى النصف','تقلل الشغل اللازم','تزيد المسافة'],a:0,e:'شدّ الحبل إلى الأسفل أسهل من شدّه إلى الأعلى.'},
+ {q:'بإهمال الاحتكاك، ما القوة اللازمة لرفع جسم وزنه 150 N ببكرة ثابتة؟',o:['150 N','75 N','300 N','50 N'],a:0,e:'البكرة الثابتة لا تغيّر مقدار القوة، فتبقى 150 N.'}],
+wheel:[
+ {q:'في الدراجة الهوائية، لماذا يقابل دوران المحور لمسافة صغيرة دوران العجلة لمسافة كبيرة؟',o:['لأن العجلة أكبر من المحور','لأن المحور أثقل من العجلة','لأن العجلة تدور أبطأ','لأن الاحتكاك أقل في العجلة'],a:0,e:'نصف قطر العجلة أكبر، فتقطع النقطة على حافتها مسافة أكبر.'},
+ {q:'أي مما يأتي مثال على التروس؟',o:['مسننات الساعة','سارية العلم','طاولة','حبل'],a:0,e:'التروس أقراص مسننة تنقل الحركة من قرص إلى آخر.'}]
+};
+const total=Object.values(THINK).reduce((s,a)=>s+a.length,0);
+function starBox(){$('starBox').textContent='★ '+stars}
+function addStar(){stars++;starBox()}
+function markDone(k){done[k]=true;const b=$('rb-'+k);if(b)b.classList.add('done')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildThink(key){
+  const box=$('think-'+key),items=THINK[key];box.innerHTML='<h3>فكّر</h3>';let right=0;
+  items.forEach(it=>{
+    const q=document.createElement('div');q.className='q';
+    q.innerHTML='<p></p><div class="opts"></div><div class="fb" aria-live="polite"></div>';
+    q.querySelector('p').textContent=it.q;
+    const o=q.querySelector('.opts'),fb=q.querySelector('.fb');let tried=false,solved=false;
+    shuffle(it.o.map((t,j)=>({t,ok:j===it.a}))).forEach(op=>{
+      const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+      b.onclick=()=>{
+        if(solved)return;
+        if(op.ok){solved=true;b.classList.add('right');if(!tried)addStar();fb.className='fb ok';fb.textContent='صحيح! '+it.e;right++;
+          o.querySelectorAll('button').forEach(x=>x.disabled=true);if(right===items.length)markDone(key)}
+        else{tried=true;b.classList.add('wrong');b.disabled=true;fb.className='fb no';fb.textContent='ليست هذه الإجابة، حاول مرة أخرى.'}
+      };o.appendChild(b)});
+    box.appendChild(q)});
+}
+Object.keys(THINK).forEach(buildThink);
+
+/* chips */
+[['lever','الرافعة','ساق تدور حول نقطة ارتكاز'],['ramp','المستوى المائل','سطح مائل أملس'],['pulley','البكرة','عجلة بحبل'],['wheel','العجلة والمحور','تدوران معًا'],['wheel','التروس','أقراص مسننة']].forEach(([g,t,s])=>{
+  const b=document.createElement('button');b.dataset.go=g;b.innerHTML='<span></span><small></small>';b.firstChild.textContent=t;b.lastChild.textContent=s;$('chips').appendChild(b)});
+
+/* ---------- intro lab: rock challenge ---------- */
+let MA0=1;
+[[1,'بيدي فقط ×1'],[2,'آلة ×2'],[3,'آلة ×3'],[5,'آلة ×5']].forEach(([m,t])=>{
+  const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',m===1?'true':'false');
+  b.onclick=()=>{MA0=m;[...$('toolBtns').children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));introUpd()};$('toolBtns').appendChild(b)});
+function introUpd(){
+  stop('rock');$('rockG').setAttribute('transform','translate(0 0)');
+  const E=+$('rE').value,up=E*MA0;
+  $('iE').textContent=E+' N';$('iMA').textContent=MA0;$('iNeed').textContent=fmt(300/MA0)+' N';
+  const len=Math.min(170,up/300*100+10),top=220-len;
+  $('arUpL').setAttribute('y2',top+20);$('arUpL').setAttribute('y1',220);
+  $('arUpH').setAttribute('d',`M156 ${top+28} L170 ${top} L184 ${top+28} Z`);
+  $('arUpT').textContent='القوة بعد الآلة '+fmt(up)+' N';
+  $('iMsg').className='note';$('iMsg').textContent='حرّك قوتك واختر آلة ثم اضغط «ارفع الصخرة».';
+}
+$('rE').oninput=introUpd;
+$('lift').onclick=()=>{
+  const E=+$('rE').value,up=E*MA0,m=$('iMsg');
+  if(up>=300){m.className='note ok';m.textContent='نجحت! الفائدة الآلية '+MA0+' تعني أنك تحتاج \u2066300 ÷ '+MA0+' = '+fmt(300/MA0)+' N\u2069 فقط.';
+    tween('rock',0,-70,700,v=>$('rockG').setAttribute('transform',`translate(0 ${v})`),()=>tween('rock',-70,0,900,v=>$('rockG').setAttribute('transform',`translate(0 ${v})`)));}
+  else{m.className='note no';m.textContent='لم ترتفع الصخرة. القوة بعد الآلة '+fmt(up)+' N أقل من المقاومة 300 N. زد قوتك أو اختر آلة أكبر.';
+    tween('rock',0,1,350,v=>$('rockG').setAttribute('transform',`translate(${Math.sin(v*40)*5} 0)`),()=>$('rockG').setAttribute('transform','translate(0 0)'));}
+};
+introUpd();
+
+/* ---------- lever lab ---------- */
+const DS=[240,160,120,96,80],LP=520/480;
+function lvGeo(){const d=DS[+$('rD').value],E=+$('rLE').value,ma=(480-d)/d;return{d,E,ma,need:300/ma,px:60+d*LP}}
+function lvDraw(a,g){g=g||lvGeo();
+  $('leverG').setAttribute('transform',`rotate(${a} ${g.px} 200)`);
+  $('eArrow').setAttribute('transform',`translate(0 ${(540-g.px)*Math.sin(a*Math.PI/180)})`);
+}
+function lvUpd(){
+  stop('lv');const g=lvGeo();
+  $('fulc').setAttribute('transform',`translate(${g.px} 207)`);$('tF').setAttribute('x',g.px);
+  $('lD').textContent='على بُعد '+g.d+' cm من الحجر';
+  $('lMA').textContent=fmt(g.ma);$('lNeed').textContent=fmt(g.need)+' N';$('lYou').textContent=g.E+' N';
+  lvDraw(0,g);$('lMsg').className='note';
+  $('lMsg').textContent='قرّب نقطة الارتكاز من الحجر وشاهد ماذا يحدث للقوة اللازمة.';
+}
+$('rD').oninput=lvUpd;$('rLE').oninput=lvUpd;
+$('lvPress').onclick=()=>{
+  const g=lvGeo(),m=$('lMsg');
+  if(g.E>=g.need){const amax=Math.min(10,Math.asin(40/(580-g.px))*180/Math.PI);
+    m.className='note ok';m.textContent='ارتفع الحجر! الفائدة الآلية '+fmt(g.ma)+' تعني أن القوة اللازمة \u2066300 ÷ '+fmt(g.ma)+' = '+fmt(g.need)+' N\u2069.';
+    tween('lv',0,amax,800,v=>lvDraw(v,g));}
+  else{m.className='note no';m.textContent='لم يتحرك الحجر. تحتاج '+fmt(g.need)+' N وقوتك '+g.E+' N فقط. زد القوة أو قرّب نقطة الارتكاز من الحجر.';
+    tween('lv',0,1,300,v=>lvDraw(Math.sin(v*Math.PI)*1.5,g),()=>lvDraw(0,g));}
+};
+lvUpd();
+window.__sm={$,tween,stop,fmt,show,addStar,markDone,NS,total,getStars:()=>stars};
+show(location.hash.slice(1)||'intro');
+})();
+</script>
+<script>
+(function(){
+const {$,tween,stop,fmt,NS,markDone,addStar}=window.__sm;
+const num=s=>parseFloat(String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.'));
+
+/* ---------- ramp lab ---------- */
+const boxG=$('boxG');boxG.appendChild($('rampArrow'));
+let rT=0;
+function rampGeo(){const l=+$('rl').value,run=90*Math.sqrt(l*l-1);return{l,run,F:300/l}}
+function rampPlace(t,g){
+  const x=60+g.run*(1-t),y=220-90*t,th=Math.atan2(90,g.run)*180/Math.PI;
+  boxG.setAttribute('transform',`translate(${x} ${y}) rotate(${th})`);
+}
+function rampUpd(){
+  stop('ramp');const g=rampGeo();$('rampGo').disabled=false;
+  $('rampP').setAttribute('points',`60,130 ${60+g.run},220 60,220`);
+  const w=$('wallR');w.setAttribute('x',0);w.setAttribute('y',130);w.setAttribute('width',60);w.setAttribute('height',90);
+  $('rlL').textContent=fmt(g.l)+' m';
+  $('rIMA').textContent=fmt(g.l);$('rF').textContent=fmt(g.F)+' N';$('rW').textContent=fmt(g.F*g.l)+' J';
+  const len=20+g.F/300*90;
+  $('raL').setAttribute('x1',22+len);$('raL').setAttribute('x2',22+10);$('raL').setAttribute('y1',-22);$('raL').setAttribute('y2',-22);
+  $('raH').setAttribute('d',`M${22+26} -34 L${22+4} -22 L${22+26} -10 Z`);
+  $('rampTxt').textContent='طول المستوى '+fmt(g.l)+' m · الارتفاع 1 m';
+  rampPlace(0,g);$('rMsg').className='note';
+  $('rMsg').textContent='كلما زاد طول المستوى قلّت القوة، والشغل يبقى نفسه.';
+}
+$('rl').oninput=rampUpd;
+$('rampGo').onclick=()=>{
+  const g=rampGeo();$('rampGo').disabled=true;
+  tween('ramp',0,0.9,1600,v=>rampPlace(v,g),()=>{$('rampGo').disabled=false;
+    $('rMsg').className='note ok';
+    $('rMsg').textContent='القوة × المسافة = \u2066'+fmt(g.F)+' N × '+fmt(g.l)+' m = '+fmt(g.F*g.l)+' J\u2069، وهو الشغل نفسه في الرفع الرأسي: \u2066300 N × 1 m = 300 J\u2069.';});
+};
+rampUpd();
+
+/* calculator */
+function calcUpd(){
+  const L=num($('cL').value),H=num($('cH').value),ul=$('cSteps');ul.innerHTML='';
+  const add=t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)};
+  if(!(L>0)||!(H>0)){add('اكتب قيمتين موجبتين للطول والارتفاع.');return}
+  add('أعبّر عن الطول والارتفاع بالوحدة نفسها: l = '+fmt(L)+' × 100 = '+fmt(L*100)+' cm');
+  add('أحسب الفائدة الآلية: IMA = l ÷ h = '+fmt(L*100)+' ÷ '+fmt(H)+' = '+fmt(L*100/H));
+  if(L*100<H)add('تنبيه: طول المستوى يجب أن يكون أكبر من ارتفاعه.');
+}
+$('cL').oninput=calcUpd;$('cH').oninput=calcUpd;calcUpd();
+
+/* ---------- pulley lab ---------- */
+function pullUpd(){
+  const t=+$('rp').value/100,s=t*80;
+  $('plL').textContent=Math.round(t*100)+'%';
+  $('pW').setAttribute('transform',`translate(0 ${-s})`);
+  $('pRopeL').setAttribute('y2',200-s);
+  $('pRopeR').setAttribute('y2',140+s);
+  $('pScale').setAttribute('transform',`translate(0 ${s})`);
+  $('pArrow').setAttribute('transform',`translate(0 ${s})`);
+  $('pRead').textContent='150 N';$('pH').textContent=Math.round(s)+' cm';
+  const m=$('pMsg');
+  if(t>0){m.className='note ok';m.textContent='سحبت الحبل '+Math.round(s)+' cm للأسفل فارتفع الثقل '+Math.round(s)+' cm. الميزان يقرأ 150 N، أي أن القوة لم تقل لكن اتجاهها تغيّر.'}
+  else{m.className='note';m.textContent='اسحب الحبل للأسفل وشاهد الثقل يصعد. القوة لم تقل، لكن اتجاهها تغيّر.'}
+}
+$('rp').oninput=pullUpd;
+(function(){const r=$('pScale').firstElementChild;r.setAttribute('x',340);r.setAttribute('width',36)})();
+pullUpd();
+
+/* ---------- wheel and axle ---------- */
+(function(){const sp=$('spokes');for(let i=0;i<12;i++){const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',0);l.setAttribute('y1',0);l.setAttribute('x2',0);l.setAttribute('y2',-118);
+  l.setAttribute('transform','rotate('+i*30+')');l.setAttribute('style','stroke:var(--muted);stroke-width:2');sp.appendChild(l)}})();
+function wheelUpd(){
+  const a=+$('rw').value;$('wheelG').setAttribute('transform','rotate('+a+')');$('wL').textContent=a+'°';
+  $('wA').textContent=fmt(2*Math.PI*3*a/360)+' cm';$('wB').textContent=fmt(2*Math.PI*12*a/360)+' cm';
+}
+$('rw').oninput=wheelUpd;wheelUpd();
+
+/* gears */
+function mkGear(g,r,n,off){
+  g.innerHTML='';
+  const body=document.createElementNS(NS,'circle');body.setAttribute('r',r-7);body.setAttribute('style','fill:var(--tint);stroke:var(--ink);stroke-width:3');g.appendChild(body);
+  for(let k=0;k<n;k++){const t=document.createElementNS(NS,'rect');
+    t.setAttribute('x',-11);t.setAttribute('y',-(r+7));t.setAttribute('width',22);t.setAttribute('height',14);t.setAttribute('rx',3);
+    t.setAttribute('transform','rotate('+(off+k*360/n)+')');t.setAttribute('style','fill:var(--gold);stroke:var(--ink);stroke-width:3');g.appendChild(t)}
+  const hub=document.createElementNS(NS,'circle');hub.setAttribute('r',10);hub.setAttribute('style','fill:var(--ink)');g.appendChild(hub);
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('cy',-(r*0.5));dot.setAttribute('r',7);dot.setAttribute('style','fill:var(--accent)');g.appendChild(dot);
+}
+const gA=document.createElementNS(NS,'g'),gB=document.createElementNS(NS,'g');
+$('gearA').appendChild(gA);$('gearB').appendChild(gB);
+mkGear(gA,90,12,90);mkGear(gB,60,8,270+22.5);
+(function(){const s=$('gearA').parentNode;
+  [[230,'ترس كبير (12 سنًا)'],[380,'ترس صغير (8 أسنان)']].forEach(([x,t])=>{const tx=document.createElementNS(NS,'text');
+    tx.setAttribute('x',x);tx.setAttribute('y',252);tx.setAttribute('text-anchor','middle');tx.setAttribute('direction','rtl');
+    tx.setAttribute('style','fill:var(--ink);font:700 20px Cairo,sans-serif');tx.textContent=t;s.appendChild(tx)})})();
+function gearUpd(){
+  const a=+$('rg').value;
+  gA.setAttribute('transform','translate(230 125) rotate('+a+')');
+  gB.setAttribute('transform','translate(380 125) rotate('+(-a*1.5)+')');
+  $('gL').textContent=a+'°';
+  $('gMsg').textContent=a===0?'لاحظ أن الترسين يدوران في اتجاهين متعاكسين، والصغير أسرع.':'دار الترس الكبير '+a+'° فدار الصغير '+fmt(a*1.5)+'° في الاتجاه المعاكس.';
+}
+$('rg').oninput=gearUpd;gearUpd();
+
+/* ---------- final quiz ---------- */
+const QZ=[
+ {q:'ما تعريف الآلة البسيطة؟',o:['أداة تغيّر مقدار القوة اللازمة لبذل الشغل أو اتجاهها أو الاثنين معًا','جهاز كهربائي يبذل الشغل بدلًا منا','أداة تقلل الشغل المبذول إلى النصف','أداة تعمل بالوقود فقط'],a:0,e:'الآلة البسيطة تجعل إنجاز الشغل أسهل بتغيير مقدار القوة أو اتجاهها.'},
+ {q:'كيف نحسب الفائدة الآلية لآلة؟',o:['نقسم المقاومة على القوة المؤثرة','نقسم القوة المؤثرة على المقاومة','نضرب القوة في المسافة','نطرح القوة من المقاومة'],a:0,e:'MA = المقاومة ÷ القوة المؤثرة.'},
+ {q:'آلة فائدتها الآلية (2) وبذلنا قوة 40 N. ما أكبر مقاومة نتغلب عليها؟',o:['80 N','20 N','40 N','160 N'],a:0,e:'المقاومة = MA × القوة = 2 × 40 = 80 N.'},
+ {q:'حول ماذا تدور الرافعة؟',o:['نقطة الارتكاز','المقاومة','القوة المؤثرة','المحور'],a:0,e:'الرافعة ساق تدور حول نقطة ثابتة تسمى نقطة الارتكاز.'},
+ {q:'ماذا يحدث للقوة اللازمة عند زيادة طول المستوى المائل مع بقاء الارتفاع نفسه؟',o:['تقل','تزداد','لا تتغير','تصبح صفرًا'],a:0,e:'IMA = l ÷ h تزداد بزيادة l، فتقل القوة اللازمة.'},
+ {q:'ما الذي يزداد عند استخدام مستوى مائل أملس بدلًا من الرفع الرأسي؟',o:['المسافة التي يتحركها الجسم','الشغل المبذول','وزن الجسم','القوة اللازمة'],a:0,e:'القوة تقل والمسافة تزداد، ويبقى الشغل نفسه.'},
+ {t:'num',q:'مستوى مائل أملس طوله 1.2 m وارتفاعه 40 cm. ما فائدته الآلية؟ (اكتب الرقم)',a:3,e:'l = 1.2 × 100 = 120 cm، ثم IMA = 120 ÷ 40 = 3.'},
+ {t:'num',q:'مستوى مائل أملس طوله 4.5 m وارتفاعه 90 cm. ما فائدته الآلية؟ (اكتب الرقم)',a:5,e:'l = 4.5 × 100 = 450 cm، ثم IMA = 450 ÷ 90 = 5.'},
+ {q:'جسم وزنه 300 N رُفع إلى ارتفاع 1 m بمستوى مائل أملس طوله 3 m. ما القوة اللازمة لدفعه؟',o:['100 N','300 N','900 N','3 N'],a:0,e:'IMA = 3 فالقوة = 300 ÷ 3 = 100 N.'},
+ {q:'ما فائدة البكرة الثابتة؟',o:['تغيّر اتجاه القوة','تضاعف القوة','تقلل المسافة','تقلل وزن الجسم'],a:0,e:'تسمح بالرفع بشدّ الحبل إلى الأسفل.'},
+ {q:'أي مما يأتي مثال على البكرة الثابتة؟',o:['البكرة في سارية العلم','مسننات الساعة','عجلة الدراجة','سطح مائل لنقل الأثاث'],a:0,e:'سارية العلم تستخدم بكرة ثابتة.'},
+ {q:'في الدراجة الهوائية، أيهما يقطع مسافة أكبر في الدورة نفسها؟',o:['العجلة لأنها أكبر من المحور','المحور لأنه أصغر','يقطعان المسافة نفسها','لا يدور المحور'],a:0,e:'العجلة والمحور يدوران معًا، لكن نصف قطر العجلة أكبر فمسافتها أكبر.'}
+];
+let qi=0,score=0,wrong=[],qOrder=[];
+const box=$('quizBox');
+function quizStart(){qi=0;score=0;wrong=[];qOrder=QZ.map((_,i)=>i);quizShow()}
+function quizShow(){
+  if(qi>=QZ.length)return quizEnd();
+  const it=QZ[qOrder[qi]];box.innerHTML='';
+  const p=document.createElement('div');p.className='prog';p.innerHTML='<i></i>';p.firstChild.style.width=(qi/QZ.length*100)+'%';box.appendChild(p);
+  const h=document.createElement('h3');h.style.margin='10px 0 8px';h.textContent='السؤال '+(qi+1)+' من '+QZ.length+'  ·  النتيجة: '+score;box.appendChild(h);
+  const q=document.createElement('p');q.style.fontWeight='700';q.textContent=it.q;box.appendChild(q);
+  const fb=document.createElement('div');fb.className='fb';fb.setAttribute('aria-live','polite');
+  const next=document.createElement('button');next.className='btn pri';next.textContent=qi===QZ.length-1?'عرض النتيجة':'السؤال التالي ←';next.hidden=true;next.onclick=()=>{qi++;quizShow()};
+  function finish(ok,ans){
+    if(ok){score++;fb.className='fb ok';fb.textContent='صحيح! '+it.e}else{wrong.push(it);fb.className='fb no';fb.textContent='الإجابة الصحيحة: '+ans+'. '+it.e}
+    next.hidden=false;next.focus();
+  }
+  if(it.t==='num'){
+    const row=document.createElement('div');row.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap';
+    const inp=document.createElement('input');inp.className='numin';inp.type='text';inp.inputMode='decimal';inp.id='qAns';inp.setAttribute('aria-label','إجابتك');
+    const chk=document.createElement('button');chk.className='btn pri';chk.textContent='تحقّق';
+    chk.onclick=()=>{const v=num(inp.value);if(isNaN(v)){fb.className='fb no';fb.textContent='اكتب رقمًا أولًا.';return}
+      chk.disabled=true;inp.disabled=true;finish(Math.abs(v-it.a)<1e-6,it.a)};
+    inp.onkeydown=e=>{if(e.key==='Enter')chk.click()};
+    row.append(inp,chk);box.appendChild(row);
+  }else{
+    const o=document.createElement('div');o.className='opts';
+    const ops=it.o.map((t,j)=>({t,ok:j===it.a}));for(let i=ops.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ops[i],ops[j]]=[ops[j],ops[i]]}
+    ops.forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;
+      b.onclick=()=>{[...o.children].forEach(x=>{x.disabled=true});
+        o.children&&[...o.children].forEach((x,k)=>{if(ops[k].ok)x.classList.add('right')});
+        if(!op.ok)b.classList.add('wrong');finish(op.ok,it.o[it.a])};o.appendChild(b)});
+    box.appendChild(o);
+  }
+  box.appendChild(fb);const nr=document.createElement('div');nr.style.marginTop='10px';nr.appendChild(next);box.appendChild(nr);
+}
+function quizEnd(){
+  markDone('quiz');box.innerHTML='';
+  const n=QZ.length,st=score>=n-1?3:score>=Math.ceil(n*.65)?2:1;
+  const msg=st===3?'مهندس الآلات! أتقنت الدرس.':st===2?'عمل جيد! راجع الأسئلة التي أخطأت فيها.':'بداية جيدة. ارجع إلى المحطات وجرّب الآلات مرة أخرى.';
+  const d=document.createElement('div');d.style.textAlign='center';
+  d.innerHTML='<div class="big"></div><div class="stars" style="font-size:2rem"></div><p style="font-weight:700"></p>';
+  d.querySelector('.big').textContent=score+' / '+n;d.querySelector('.stars').textContent='★'.repeat(st)+'☆'.repeat(3-st);d.querySelector('p').textContent=msg;box.appendChild(d);
+  if(wrong.length){const w=document.createElement('div');w.innerHTML='<h3>أسئلة للمراجعة</h3>';
+    wrong.forEach(it=>{const r=document.createElement('div');r.className='q';r.style.paddingInline='0';const a=document.createElement('p');a.textContent=it.q;
+      const b=document.createElement('div');b.textContent='الجواب: '+(it.t==='num'?it.a:it.o[it.a])+'. '+it.e;r.append(a,b);w.appendChild(r)});box.appendChild(w)}
+  const nav=document.createElement('div');nav.className='nav';nav.style.marginTop='12px';
+  const again=document.createElement('button');again.className='btn pri';again.textContent='أعد الاختبار';again.onclick=quizStart;
+  const back=document.createElement('button');back.className='btn';back.textContent='العودة إلى المدخل';back.dataset.go='intro';
+  nav.append(back,again);box.appendChild(nav);
+}
+quizStart();
+})();
+</script>
+
+</body></html>

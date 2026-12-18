@@ -1,0 +1,1277 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مغامرة العناصر الكيميائية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&family=Fredoka:wght@500;600;700&display=swap">
+<style>
+/* Concept: a school-lab journey. A fixed station bar (6 stops) on top, one work panel per stop.
+   Palette comes from the textbook itself: teal-green header, magenta lesson circle, yellow highlighter. */
+:root{
+  --bg:#edf5f1; --surface:#ffffff; --surface-2:#e0ede7; --ink:#12332d; --ink-soft:#496560; --line:#c2d7cd;
+  --brand:#0e6f5c; --on-brand:#ffffff; --pop:#c2185b; --on-pop:#ffffff; --hl:#ffe14d; --on-hl:#2a2400;
+  --head-bg:#0e6f5c; --head-fg:#ffffff;
+  --note-bg:#fff6bd; --note-rule:rgba(14,111,92,.16); --note-edge:#e6cf4a;
+  --good-bg:#d9f2e2; --good-fg:#0f6a33; --bad-bg:#fde1e1; --bad-fg:#a3151c;
+  --solid:#d3e4f7; --liquid:#ffcfe0; --gas:#fff0a3; --unk:#e4e9e7;
+  --dish:#e3eae7; --merc:#6b7681; --shadow:rgba(18,51,45,.16);
+  --f-display:'Lalezar','Tajawal',system-ui,sans-serif;
+  --f-body:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-sym:'Fredoka','Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1c19; --surface:#132a25; --surface-2:#1a3832; --ink:#e6f2ed; --ink-soft:#9fbab1; --line:#2b4b43;
+    --brand:#3ec9a7; --on-brand:#06231d; --pop:#ff6fa5; --on-pop:#2b0014; --hl:#ffe14d; --on-hl:#2a2400;
+    --head-bg:#0a3a31; --head-fg:#e6f2ed;
+    --note-bg:#3a3411; --note-rule:rgba(255,225,77,.14); --note-edge:#8a7a1c;
+    --good-bg:#123d27; --good-fg:#86e8ab; --bad-bg:#4a1a1d; --bad-fg:#ff9a9f;
+    --solid:#24415f; --liquid:#6c2246; --gas:#5d5318; --unk:#2a3733;
+    --dish:#2b4640; --merc:#cfd8e0; --shadow:rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1c19; --surface:#132a25; --surface-2:#1a3832; --ink:#e6f2ed; --ink-soft:#9fbab1; --line:#2b4b43;
+  --brand:#3ec9a7; --on-brand:#06231d; --pop:#ff6fa5; --on-pop:#2b0014; --hl:#ffe14d; --on-hl:#2a2400;
+  --head-bg:#0a3a31; --head-fg:#e6f2ed;
+  --note-bg:#3a3411; --note-rule:rgba(255,225,77,.14); --note-edge:#8a7a1c;
+  --good-bg:#123d27; --good-fg:#86e8ab; --bad-bg:#4a1a1d; --bad-fg:#ff9a9f;
+  --solid:#24415f; --liquid:#6c2246; --gas:#5d5318; --unk:#2a3733;
+  --dish:#2b4640; --merc:#cfd8e0; --shadow:rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--head-bg)}
+button,select,textarea,input{font-family:inherit;font-size:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+p{text-wrap:pretty}
+.wrap{max-width:1000px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.en{font-family:var(--f-sym);direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:600;color:var(--brand)}
+mark.term{background:var(--hl);color:var(--on-hl);padding:0 .3em;border-radius:3px;font-weight:800}
+
+/* header + stations */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head-bg);color:var(--head-fg);box-shadow:0 2px 0 var(--shadow)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 4px}
+.brand h1{font:400 clamp(22px,5.4vw,30px)/1.1 var(--f-display)}
+.brand small{display:block;font-size:12.5px;opacity:.85;line-height:1.4}
+.stars{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:999px;font:600 16px var(--f-sym);white-space:nowrap;direction:ltr}
+.stars svg{width:20px;height:20px;fill:var(--hl)}
+.stars.pop svg{animation:pop .5s}
+.hgrp{display:flex;align-items:center;gap:8px}
+.snd{width:38px;height:38px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.snd svg{width:22px;height:22px;fill:currentColor}
+.snd:hover{background:rgba(255,255,255,.26)}
+.snd[aria-pressed="false"]{opacity:.55}
+.snd[aria-pressed="false"] .wave{display:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:6px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 13px 5px 6px;border-radius:999px;background:rgba(255,255,255,.12);color:inherit;text-decoration:none;font-weight:800;font-size:15px;line-height:1.4}
+.tab .n{width:24px;height:24px;border-radius:50%;background:var(--pop);color:var(--on-pop);display:grid;place-items:center;font:600 13px var(--f-sym)}
+.tab[aria-current="page"]{background:var(--hl);color:var(--on-hl)}
+
+.main{padding-block:20px 8px}
+.panel{display:grid;gap:16px}
+.sec-head{display:grid;gap:2px}
+.eyebrow{font:700 13px var(--f-body);letter-spacing:.06em;color:var(--pop)}
+.sec-title{font:400 clamp(28px,7vw,40px)/1.2 var(--f-display);text-wrap:balance}
+.lead{color:var(--ink-soft);max-width:62ch}
+.stack{display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 3px 0 var(--line);min-width:0}
+.card h3{font:400 24px/1.25 var(--f-display);margin-bottom:8px;text-wrap:balance}
+.card h4{font:800 17px/1.4 var(--f-body)}
+.note{background-color:var(--note-bg);background-image:repeating-linear-gradient(transparent 0 27px,var(--note-rule) 27px 28px);border:2px solid var(--note-edge);border-radius:4px 16px 4px 16px;padding:12px 16px;line-height:28px}
+.note b{background:var(--hl);color:var(--on-hl);padding:0 .4em;border-radius:3px;margin-inline-end:.4em}
+.safe{margin-top:10px;background:var(--bad-bg);color:var(--bad-fg);border-radius:8px;padding:8px 12px;font-weight:700;font-size:15.5px;line-height:1.6}
+.btn{font:800 16px var(--f-body);padding:9px 16px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:var(--on-brand);cursor:pointer;box-shadow:0 3px 0 var(--shadow);text-decoration:none;display:inline-flex;align-items:center;gap:8px;line-height:1.5}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shadow)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go{display:flex;justify-content:flex-start;padding-block:6px}
+
+/* options, feedback */
+.mcq-q{font-weight:800;margin-bottom:8px}
+.tag{background:var(--pop);color:var(--on-pop);padding:1px 10px;border-radius:999px;font-size:14px;margin-inline-end:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.opt{text-align:start;padding:9px 14px;border:2px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;font-weight:700;line-height:1.5}
+.opt:hover:not([disabled]){border-color:var(--brand)}
+.opt.sym{font-family:var(--f-sym);direction:ltr;text-align:center;font-size:20px}
+.opt.good{background:var(--good-bg);border-color:var(--good-fg);color:var(--good-fg)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad-fg);color:var(--bad-fg)}
+.opt[disabled]{cursor:default}
+.fb{min-height:0;margin-top:8px;border-radius:8px;padding:0;font-weight:700}
+.fb.good,.fb.bad{padding:7px 12px}
+.fb.good{background:var(--good-bg);color:var(--good-fg)}
+.fb.bad{background:var(--bad-bg);color:var(--bad-fg)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(6px)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+@keyframes pop{40%{transform:scale(1.5) rotate(12deg)}}
+
+/* learn */
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-block:12px}
+.pair div{border:2px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;background:var(--surface-2)}
+.dot{flex:0 0 26px;height:26px;border-radius:50%;margin-top:4px}
+.dot.cu{background:radial-gradient(circle at 35% 35%,#f1b185,#c26a33 60%,#7f3d17)}
+.dot.ag{background:radial-gradient(circle at 35% 35%,#fff,#b8c0c7 60%,#7b848c)}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-block:12px}
+.states>div{border-radius:10px;padding:10px;border:2px solid var(--line)}
+.states h4{margin-bottom:6px}
+.s-solid{background:var(--solid)}.s-liquid{background:var(--liquid)}.s-gas{background:var(--gas)}
+.symchips{display:flex;flex-wrap:wrap;gap:6px}
+.symchip{font:600 16px var(--f-sym);background:var(--surface);border:2px solid var(--ink);border-radius:8px;padding:0 9px;line-height:1.7;color:var(--ink)}
+.big118{display:flex;gap:14px;align-items:center;margin-block:12px}
+.big118 b{font:700 56px/1 var(--f-sym);color:var(--pop)}
+.propcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin-block:12px}
+.prop{border:2px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;background:var(--surface-2)}
+.prop .symbig{grid-row:span 2;width:56px;height:56px;border-radius:10px;display:grid;place-items:center;font:600 26px var(--f-sym);color:var(--ink);direction:ltr}
+.prop p{font-size:15.5px;line-height:1.55}
+.tblwrap{overflow-x:auto;margin-block:10px}
+table{border-collapse:collapse;width:100%;min-width:280px}
+th,td{border:2px solid var(--line);padding:6px 10px;text-align:center}
+th{background:var(--surface-2);font-weight:800}
+td.l{font-family:var(--f-sym);direction:ltr;font-weight:600}
+
+/* play */
+.lens-svg{width:100%;max-width:560px;display:block;margin-inline:auto}
+.lens-ring{fill:none;stroke:var(--ink);stroke-width:4}
+.lens-link{stroke:var(--ink-soft);stroke-width:2;stroke-dasharray:5 5}
+.lens-bg{fill:var(--surface-2)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer;line-height:1.4}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.range{width:100%;accent-color:var(--pop);margin-block:6px}
+.range-labels{display:flex;justify-content:space-between;font-size:14px;color:var(--ink-soft)}
+.cap{font-weight:700;min-height:3.4em}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-block:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:4px 12px 4px 6px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer;line-height:1.5}
+.chip .sym{font:600 15px var(--f-sym);background:var(--ink);color:var(--bg);border-radius:999px;min-width:30px;text-align:center;padding:0 6px;direction:ltr}
+.chip.sel{border-color:var(--pop);box-shadow:0 0 0 3px var(--pop)}
+.chip.mini{cursor:default;font-size:14px;padding:2px 10px 2px 4px;border-color:transparent;background:var(--surface)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bin{border:2px solid var(--line);border-radius:12px;padding:8px;min-height:150px;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.bin .binhead{border:0;background:rgba(0,0,0,.08);border-radius:8px;padding:5px;font:800 16px var(--f-body);cursor:pointer;color:var(--ink)}
+.binlist{display:flex;flex-direction:column;gap:5px;align-items:stretch}
+.bin.s-solid{background:var(--solid)}.bin.s-liquid{background:var(--liquid)}.bin.s-gas{background:var(--gas)}
+.symround{display:grid;gap:10px}
+.nm{font:400 30px/1.2 var(--f-display)}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.pairs .opt.latin{font-family:var(--f-sym);direction:ltr;text-align:center;font-size:18px}
+.pairs .opt.sel{border-color:var(--pop);box-shadow:0 0 0 3px var(--pop)}
+.pairs .opt.done{background:var(--good-bg);border-color:var(--good-fg);color:var(--good-fg)}
+
+/* lab */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.step{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 3px 0 var(--line);display:grid;gap:10px;min-width:0}
+.step.locked{opacity:.5}
+.st-head{display:flex;align-items:center;gap:10px}
+.st-head .num{width:34px;height:34px;border-radius:50%;background:var(--pop);color:var(--on-pop);display:grid;place-items:center;font:600 18px var(--f-sym)}
+.st-head h4{font:400 24px/1.2 var(--f-display)}
+.st-head .lock{margin-inline-start:auto;font-size:14px;color:var(--ink-soft);font-weight:700}
+.step.done .st-head .lock{color:var(--good-fg)}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+.sample{position:relative;border:2px solid var(--line);border-radius:12px;background:var(--surface-2);padding:6px 6px 8px;cursor:pointer;display:grid;gap:2px;text-align:center;font-weight:800;line-height:1.4}
+.sample svg{width:100%;height:auto}
+.sample.sel{border-color:var(--pop);box-shadow:0 0 0 3px var(--pop)}
+.sample .seen{position:absolute;top:6px;inset-inline-start:6px;width:22px;height:22px;border-radius:50%;background:var(--good-fg);color:var(--bg);display:none;place-items:center;font-size:14px}
+.sample.looked .seen{display:grid}
+.inspect{border:2px dashed var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:12px;align-items:center}
+.inspect.empty{grid-template-columns:1fr;color:var(--ink-soft);text-align:center}
+.inspect svg{width:100%;height:auto}
+.inspect dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+.inspect dt{font-weight:800;color:var(--ink-soft)}
+.inspect dd{margin:0;font-weight:700}
+.cmp{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+.cmp .hd{font-weight:800;color:var(--ink-soft);font-size:14.5px}
+select{width:100%;padding:7px 8px;border:2px solid var(--line);border-radius:8px;background:var(--surface);font-weight:700}
+select.ok{border-color:var(--good-fg);background:var(--good-bg)}
+select.no{border-color:var(--bad-fg);background:var(--bad-bg)}
+.report{background:var(--surface-2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;white-space:pre-wrap;line-height:1.9;font-weight:700}
+.talk{display:grid;gap:8px}
+.talk label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700;line-height:1.5}
+.talk input{width:22px;height:22px;margin-top:3px;accent-color:var(--brand);flex:0 0 22px}
+.cabinet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.cabinet figure{margin:0;border:2px solid var(--line);border-radius:12px;background:var(--surface-2);padding:10px;display:grid;gap:4px;text-align:center}
+.cabinet svg{width:100%;max-width:150px;height:auto;margin-inline:auto}
+.cabinet figcaption{font-weight:700;font-size:15.5px;line-height:1.55}
+.cabinet .view{display:inline-block;background:var(--bad-bg);color:var(--bad-fg);border-radius:999px;padding:0 10px;font-size:13.5px;font-weight:800}
+.exp{display:grid;gap:14px}
+.thermo{display:grid;grid-template-columns:minmax(0,150px) 1fr;gap:16px;align-items:center}
+.thermo svg{width:100%;height:auto}
+.tube{fill:var(--surface-2);stroke:var(--ink-soft);stroke-width:3}
+.merc{fill:var(--merc)}
+.tick{stroke:var(--ink-soft);stroke-width:1.5}
+.tlabel{fill:var(--ink);font:600 11px var(--f-sym)}
+.readout{font:700 44px/1 var(--f-sym);direction:ltr;text-align:start;color:var(--pop)}
+.scene{position:relative;height:270px;border:2px solid var(--line);border-radius:12px;background:linear-gradient(var(--surface-2),var(--surface));overflow:hidden}
+.scene .floor{position:absolute;inset:auto 0 0 0;height:28px;background:var(--line)}
+.balloon{position:absolute;bottom:20px;width:96px;transition:transform 3.2s cubic-bezier(.2,.7,.3,1);text-align:center}
+.balloon svg{width:100%;height:auto;display:block}
+.balloon.he{inset-inline-start:22%}
+.balloon.air{inset-inline-start:58%}
+.balloon.he.up{transform:translateY(-190px)}
+.balloon.air.up{transform:translateY(0)}
+
+/* periodic table */
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-weight:700;font-size:14.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--ink-soft);display:inline-block}
+.legend i.ls{border:2px solid var(--pop);background:var(--surface)}
+.tbl-scroll{overflow-x:auto;padding-block:6px 10px}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(42px,1fr));grid-template-rows:repeat(7,auto) 10px repeat(2,auto);gap:3px;min-width:800px;direction:ltr}
+.cell{aspect-ratio:1/1.08;border:1.5px solid transparent;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px;cursor:pointer;font-family:var(--f-sym);color:var(--ink);line-height:1.1}
+.cell .z{font-size:9px;opacity:.75}
+.cell .s{font-size:17px;font-weight:600}
+.cell.st-solid{background:var(--solid)}.cell.st-liquid{background:var(--liquid)}.cell.st-gas{background:var(--gas)}.cell.st-unk{background:var(--unk)}
+.cell.lesson{box-shadow:0 0 0 2.5px var(--pop);z-index:1}
+.cell.sel{outline:3px solid var(--ink);z-index:2}
+.cell.ph{cursor:default;background:var(--surface-2);font-size:9px;opacity:.8;text-align:center}
+.ptable.f-solid .cell:not(.st-solid),.ptable.f-liquid .cell:not(.st-liquid),.ptable.f-gas .cell:not(.st-gas),.ptable.f-lesson .cell:not(.lesson){opacity:.18}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.info .tile{width:92px;height:92px;border-radius:14px;display:grid;place-items:center;border:2px solid var(--ink);font:600 44px var(--f-sym);color:var(--ink);direction:ltr}
+.info h3{margin-bottom:2px}
+.info .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.badge{background:var(--surface-2);border:2px solid var(--line);border-radius:999px;padding:0 10px;font-weight:800;font-size:14px;line-height:1.7}
+.chal{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chal .ask{font-weight:800;font-size:18px}
+.chal.on{background:var(--note-bg);border-color:var(--note-edge)}
+
+/* think + quiz */
+.think textarea{width:100%;min-height:78px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--surface);resize:vertical;line-height:1.6}
+.answer{background:var(--good-bg);color:var(--good-fg);border-radius:10px;padding:10px 14px;font-weight:700;line-height:1.7}
+.bar{height:10px;background:var(--surface-2);border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--pop);transition:width .3s}
+.qtext{font:400 27px/1.4 var(--f-display);text-wrap:balance}
+.result{text-align:center;display:grid;gap:10px;justify-items:center}
+.result .score{font:700 64px/1 var(--f-sym);color:var(--pop);direction:ltr}
+
+.foot{margin-top:28px;background:var(--head-bg);color:var(--head-fg);padding-block:18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center;font-weight:700}
+.foot small{display:block;opacity:.8;font-weight:500}
+
+@media (max-width:520px){
+  .inspect{grid-template-columns:1fr}
+  .thermo{grid-template-columns:minmax(0,110px) 1fr}
+  .info .tile{width:72px;height:72px;font-size:34px}
+  .bins{gap:5px}
+  .bin{padding:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div class="app" dir="rtl" lang="ar">
+<header class="top">
+  <div class="wrap head">
+    <div class="brand">
+      <h1>مغامرة العناصر الكيميائية</h1>
+      <small>العلوم · الصف الخامس · إعداد المعلمة مارينا البقاعين</small>
+    </div>
+    <div class="hgrp">
+    <button type="button" class="snd" id="sndBtn" aria-pressed="true" aria-label="الصوت" title="إيقاف الصوت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path class="wave" d="M15.5 8.5a5 5 0 010 7l-1.2-1.2a3.3 3.3 0 000-4.6zM18.4 5.6a9 9 0 010 12.8l-1.2-1.2a7.3 7.3 0 000-10.4z"/></svg></button>
+    <div class="stars" id="starBadge" aria-live="polite" title="نجومك">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7z"/></svg>
+      <span><b id="starCount">0</b> / 30</span>
+    </div>
+    </div>
+  </div>
+  <nav class="wrap tabs" aria-label="محطات اللعبة">
+    <a class="tab" id="tab-learn" href="#learn"><span class="n">1</span>الشرح</a>
+    <a class="tab" id="tab-play" href="#play"><span class="n">2</span>شرح تفاعلي</a>
+    <a class="tab" id="tab-lab" href="#lab"><span class="n">3</span>مختبر التجارب</a>
+    <a class="tab" id="tab-table" href="#table"><span class="n">4</span>الجدول الدوري</a>
+    <a class="tab" id="tab-think" href="#think"><span class="n">5</span>فكّر</a>
+    <a class="tab" id="tab-quiz" href="#quiz"><span class="n">6</span>أسئلة</a>
+  </nav>
+</header>
+
+<main class="wrap main">
+
+<!-- 1. الشرح -->
+<section id="s-learn" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">الدرس الأول</span>
+    <h2 class="sec-title">العناصر الكيميائية</h2>
+  </div>
+  <div class="note"><b>الفكرة الرئيسة</b>تتكوّن المواد من ذرّات العناصر، ولكل عنصر رمز خاص به وخصائص مختلفة.</div>
+
+  <article class="card">
+    <h3>مفهوم العنصر</h3>
+    <p>تتكوّن المادة من جسيمات صغيرة جداً تُسمّى <mark class="term">الذرّات</mark> <span class="en">Atom</span>. الذرة هي الوحدة الأساسية للمادة، ولا يمكننا رؤيتها بالعين المجرّدة.</p>
+    <p>المواد التي حولنا ونستخدمها كثيراً مكوّنة من العناصر الكيميائية. و<mark class="term">العنصر</mark> <span class="en">Element</span> مادة نقية تتكوّن من نوع واحد من الذرات.</p>
+    <div class="pair">
+      <div><span class="dot cu"></span><p><b>النحاس:</b> ذراته من نوع واحد، وتتشابه في الخصائص مثل الشكل والحجم.</p></div>
+      <div><span class="dot ag"></span><p><b>الفضة:</b> ذراتها متشابهة مع بعضها، لكنها تختلف عن ذرات النحاس.</p></div>
+    </div>
+    <div id="chk1"></div>
+  </article>
+
+  <article class="card">
+    <h3>خصائص العناصر</h3>
+    <p>تختلف العناصر عن بعضها في خواصها، مثل اللون والشكل. وتوجد معظم العناصر في الحالة الصلبة عند درجة حرارة الغرفة، وبعضها غازي، وبعضها سائل.</p>
+    <div class="states">
+      <div class="s-solid"><h4>صلبة</h4><div class="symchips"><span class="symchip">Cu</span><span class="symchip">Fe</span><span class="symchip">Mg</span></div><p>النحاس · الحديد · المغنيسيوم</p></div>
+      <div class="s-gas"><h4>غازية</h4><div class="symchips"><span class="symchip">H</span><span class="symchip">O</span><span class="symchip">Cl</span></div><p>الهيدروجين · الأكسجين · الكلور</p></div>
+      <div class="s-liquid"><h4>سائلة</h4><div class="symchips"><span class="symchip">Hg</span></div><p>الزئبق</p></div>
+    </div>
+    <div class="big118">
+      <b>118</b>
+      <p>هو عدد العناصر التي بلغها العلماء. اكتشفوا بعضها في الطبيعة، وحضّروا بعضها صناعياً في المختبر.</p>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>رموز العناصر</h3>
+    <p>أعطى العلماء لكل عنصر رمزاً خاصاً به. <mark class="term">رمز العنصر</mark> <span class="en">Element Symbol</span> اختصار يمثّل الحرف الأول، أو حرفين معاً، من اسم العنصر في اللغة الإنجليزية أو اللاتينية.</p>
+    <p>يُكتب الرمز بالحروف الإنجليزية، ويكون الحرف الأول كبيراً. إذا تشابه عنصران في الحرف الأول، نضيف للعنصر المكتشف لاحقاً حرفاً آخر صغيراً. مثل غاز الهيدروجين <span class="en">H</span> وغاز الهيليوم <span class="en">He</span>.</p>
+    <div class="grid2">
+      <div class="tblwrap"><table>
+        <tr><th>العنصر</th><th>الاسم بالإنجليزية</th><th>الرمز</th></tr>
+        <tr><td>الكربون</td><td class="l">Carbon</td><td class="l">C</td></tr>
+        <tr><td>الكالسيوم</td><td class="l">Calcium</td><td class="l">Ca</td></tr>
+        <tr><td>الهيدروجين</td><td class="l">Hydrogen</td><td class="l">H</td></tr>
+        <tr><td>الأكسجين</td><td class="l">Oxygen</td><td class="l">O</td></tr>
+        <tr><td>النيتروجين</td><td class="l">Nitrogen</td><td class="l">N</td></tr>
+      </table></div>
+      <div class="tblwrap"><table>
+        <tr><th>العنصر</th><th>الاسم باللاتينية</th><th>الرمز</th></tr>
+        <tr><td>الصوديوم</td><td class="l">Natrium</td><td class="l">Na</td></tr>
+        <tr><td>البوتاسيوم</td><td class="l">Kalium</td><td class="l">K</td></tr>
+        <tr><td>الحديد</td><td class="l">Ferrum</td><td class="l">Fe</td></tr>
+      </table></div>
+    </div>
+    <p>وهذه عناصر مألوفة، لكل منها رمز وخصائص:</p>
+    <div class="propcards">
+      <div class="prop"><span class="symbig s-solid">C</span><h4>الكربون</h4><p>عنصر صلب يوجد حراً في الطبيعة على شكل جرافيت أو ماس.</p></div>
+      <div class="prop"><span class="symbig s-gas">He</span><h4>الهيليوم</h4><p>غاز عديم اللون، كثافته قليلة، ويُستخدم في نفخ البالونات.</p></div>
+      <div class="prop"><span class="symbig s-solid">Al</span><h4>الألمنيوم</h4><p>عنصر صلب لونه فضي، يدخل في صناعة الشبابيك والمطابخ، ويوصل الكهرباء.</p></div>
+      <div class="prop"><span class="symbig s-liquid">Hg</span><h4>الزئبق</h4><p>عنصر سائل لونه فضي، سام جداً، يدخل في صناعة الثيرمومتر لقياس درجة الحرارة.</p></div>
+    </div>
+    <div id="chk2"></div>
+  </article>
+
+  <div class="go"><a class="btn" href="#play">جرّب الشرح التفاعلي ←</a></div>
+</section>
+
+<!-- 2. شرح تفاعلي -->
+<section id="s-play" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">المحطة الثانية</span>
+    <h2 class="sec-title">الشرح التفاعلي</h2>
+    <p class="lead">كبّر القطعة حتى ترى الذرات، ثم رتّب العناصر، وتعلّم كتابة الرموز.</p>
+  </div>
+
+  <article class="card">
+    <h3>مجهر الذرات</h3>
+    <div class="seg" role="group" aria-label="اختر العنصر" style="margin-bottom:8px">
+      <button type="button" id="zCu" aria-pressed="true">النحاس <span class="en">Cu</span></button>
+      <button type="button" id="zAg" aria-pressed="false">الفضة <span class="en">Ag</span></button>
+    </div>
+    <svg class="lens-svg" viewBox="0 0 360 210" role="img" aria-label="قطعة معدنية ودائرة مكبّرة تُظهر ذراتها">
+      <defs>
+        <linearGradient id="gCuBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3a074"/><stop offset=".5" stop-color="#b8642f"/><stop offset="1" stop-color="#7a3a16"/></linearGradient>
+        <linearGradient id="gAgBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f9fa"/><stop offset=".5" stop-color="#b9c1c8"/><stop offset="1" stop-color="#7c858d"/></linearGradient>
+        <radialGradient id="atomCu" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#f4b890"/><stop offset=".6" stop-color="#c26a33"/><stop offset="1" stop-color="#7f3d17"/></radialGradient>
+        <radialGradient id="atomAg" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#b8c0c7"/><stop offset="1" stop-color="#7b848c"/></radialGradient>
+        <clipPath id="lensClip"><circle cx="270" cy="105" r="80"/></clipPath>
+      </defs>
+      <line class="lens-link" x1="140" y1="74" x2="250" y2="30"/>
+      <line class="lens-link" x1="140" y1="132" x2="250" y2="182"/>
+      <g id="objCu">
+        <ellipse cx="28" cy="103" rx="13" ry="31" fill="url(#gCuBody)"/>
+        <rect x="28" y="72" width="112" height="62" fill="url(#gCuBody)"/>
+        <ellipse cx="140" cy="103" rx="13" ry="31" fill="#d98e5a"/>
+        <ellipse cx="140" cy="103" rx="8" ry="22" fill="#3a1a08"/>
+      </g>
+      <g id="objAg" style="display:none" fill="none">
+        <ellipse cx="68" cy="110" rx="40" ry="46" stroke="#5f6870" stroke-width="17"/>
+        <ellipse cx="68" cy="110" rx="40" ry="46" stroke="url(#gAgBody)" stroke-width="12"/>
+        <ellipse cx="106" cy="98" rx="40" ry="46" stroke="#5f6870" stroke-width="17"/>
+        <ellipse cx="106" cy="98" rx="40" ry="46" stroke="url(#gAgBody)" stroke-width="12"/>
+      </g>
+      <circle id="lensBase" cx="270" cy="105" r="80" fill="#c97a42"/>
+      <g clip-path="url(#lensClip)"><g id="lattScale" transform="translate(270 105) scale(.25)"><g id="latt" fill="url(#atomCu)" opacity="0"></g></g></g>
+      <circle class="lens-ring" cx="270" cy="105" r="80"/>
+    </svg>
+    <input class="range" id="zoomRange" type="range" min="0" max="100" value="0" aria-label="قوة التكبير">
+    <div class="range-labels"><span>العين المجرّدة</span><span>مجهر قوي جداً</span></div>
+    <p class="cap" id="zoomCap" aria-live="polite"></p>
+  </article>
+
+  <article class="card">
+    <h3>رتّب العناصر حسب حالتها</h3>
+    <p>اضغط على عنصر، ثم اضغط على الحالة التي يوجد فيها عند درجة حرارة الغرفة.</p>
+    <div class="pool" id="sortPool"></div>
+    <div class="bins">
+      <div class="bin s-solid" id="bin-solid"><button type="button" class="binhead">صلب</button><div class="binlist"></div></div>
+      <div class="bin s-liquid" id="bin-liquid"><button type="button" class="binhead">سائل</button><div class="binlist"></div></div>
+      <div class="bin s-gas" id="bin-gas"><button type="button" class="binhead">غاز</button><div class="binlist"></div></div>
+    </div>
+    <div class="fb" id="sortFb" role="status" aria-live="polite"></div>
+    <div class="row" style="margin-top:8px"><span class="badge" id="sortCount">0 / 10</span><button type="button" class="btn ghost" id="sortReset">ابدأ من جديد</button></div>
+  </article>
+
+  <article class="card">
+    <h3>كيف نكتب الرمز؟</h3>
+    <p>الحرف الأول كبير، والحرف الثاني (إن وُجد) صغير. اختر الكتابة الصحيحة.</p>
+    <div class="symround" id="symBox"></div>
+  </article>
+
+  <article class="card">
+    <h3>الأسماء اللاتينية</h3>
+    <p>بعض الرموز لا تشبه الاسم العربي لأنها مأخوذة من الاسم اللاتيني. طابق كل اسم لاتيني مع العنصر.</p>
+    <div class="pairs" id="latinBox"></div>
+    <div class="fb" id="latinFb" role="status" aria-live="polite"></div>
+  </article>
+
+  <div class="go"><a class="btn" href="#lab">إلى مختبر التجارب ←</a></div>
+</section>
+
+<!-- 3. مختبر التجارب -->
+<section id="s-lab" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">المحطة الثالثة</span>
+    <h2 class="sec-title">مختبر التجارب</h2>
+    <p class="lead">ثلاث تجارب افتراضية. نلاحظ، نقارن، نستنتج، ثم نتواصل. شغّل صوت جهازك لتسمع نتائج التجارب.</p>
+  </div>
+  <div class="seg" role="group" aria-label="اختر التجربة">
+    <button type="button" data-exp="1" aria-pressed="true">تجربة ١: خصائص العناصر</button>
+    <button type="button" data-exp="2" aria-pressed="false">تجربة ٢: ثيرمومتر الزئبق</button>
+    <button type="button" data-exp="3" aria-pressed="false">تجربة ٣: بالون الهيليوم</button>
+  </div>
+
+  <div class="exp" id="exp1">
+    <div class="card">
+      <h3>نشاط: خصائص العناصر</h3>
+      <p><b>المواد والأدوات:</b> برادة حديد، سلك نحاس، شريط مغنيسيوم، كمية من الكربون.</p>
+      <div class="safe">السلامة: نفحص العيّنات بالنظر، ولا نلمس أي مادة إلا بإذن المعلمة.</div>
+    </div>
+    <ol class="steps">
+      <li class="step" id="st1">
+        <div class="st-head"><span class="num">1</span><h4>ألاحظ</h4><span class="lock" id="lk1"></span></div>
+        <p>أتفحّص العناصر وأسجّل ملاحظاتي. اضغط على كل عيّنة لتفحصها واسمع صوتها.</p>
+        <div class="samples" id="samples"></div>
+        <div class="inspect empty" id="inspect" aria-live="polite">اختر عيّنة من الأعلى لتراها من قريب.</div>
+      </li>
+      <li class="step locked" id="st2" inert>
+        <div class="st-head"><span class="num">2</span><h4>أقارن</h4><span class="lock" id="lk2">افحص العيّنات الأربع أولاً</span></div>
+        <p>أقارن بين العناصر من حيث اللون والشكل. اختر وصفاً لكل عيّنة.</p>
+        <div class="cmp" id="cmp"></div>
+        <div class="row"><button type="button" class="btn" id="cmpCheck">تحقّق من جدولي</button></div>
+        <div class="fb" id="cmpFb" role="status" aria-live="polite"></div>
+      </li>
+      <li class="step locked" id="st3" inert>
+        <div class="st-head"><span class="num">3</span><h4>أستنتج</h4><span class="lock" id="lk3">أكمل المقارنة أولاً</span></div>
+        <p>هل العناصر متشابهة أم مختلفة في خصائصها؟</p>
+        <div class="opts" id="conclOpts">
+          <button type="button" class="opt" data-c="same">متشابهة في خصائصها</button>
+          <button type="button" class="opt" data-c="diff">مختلفة في خصائصها</button>
+        </div>
+        <div class="fb" id="conclFb" role="status" aria-live="polite"></div>
+      </li>
+      <li class="step locked" id="st4" inert>
+        <div class="st-head"><span class="num">4</span><h4>أتواصل</h4><span class="lock" id="lk4">أكمل الاستنتاج أولاً</span></div>
+        <p>أناقش زملائي في النتائج. هذه ورقة نتائجك:</p>
+        <div class="report" id="report"></div>
+        <div class="row"><button type="button" class="btn ghost" id="copyReport">نسخ ورقة النتائج</button><span id="copyMsg" class="badge" hidden>تم النسخ</span></div>
+        <p><b>أسئلة للنقاش مع الزملاء.</b> علّم على كل سؤال بعد مناقشته:</p>
+        <div class="talk" id="talk">
+          <label><input type="checkbox"><span>أي عيّنتين كان لونهما متقارباً؟ وهل شكلهما متقارب أيضاً؟</span></label>
+          <label><input type="checkbox"><span>كيف عرفنا أن العناصر مختلفة؟ ما الذي لاحظناه أولاً؟</span></label>
+          <label><input type="checkbox"><span>هل تشبه نتائجي نتائج زملائي؟ ما الذي اختلف؟</span></label>
+        </div>
+        <div class="fb" id="talkFb" role="status" aria-live="polite"></div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="exp" id="exp2" hidden>
+    <div class="card">
+      <h3>ثيرمومتر الزئبق</h3>
+      <p>الزئبق عنصر سائل لونه فضي، ويدخل في صناعة الثيرمومتر لقياس درجة الحرارة. حرّك المؤشر لترى ماذا يحدث للعمود الفضي، وانتبه إلى الصوت: كلما ارتفعت الحرارة صار أحدّ.</p>
+      <div class="thermo">
+        <svg viewBox="0 0 160 300" role="img" aria-label="ثيرمومتر يرتفع فيه الزئبق">
+          <rect class="tube" x="70" y="20" width="20" height="224" rx="10"/>
+          <circle class="tube" cx="80" cy="262" r="26"/>
+          <rect class="merc" id="mercCol" x="75" y="240" width="10" height="16"/>
+          <circle class="merc" cx="80" cy="262" r="20"/>
+          <g id="ticks"></g>
+        </svg>
+        <div>
+          <div class="readout"><span id="tVal">0</span> °C</div>
+          <input class="range" id="tRange" type="range" min="0" max="100" value="0" aria-label="درجة الحرارة">
+          <div class="range-labels"><span>بارد</span><span>ساخن</span></div>
+          <p class="cap" id="tCap" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="safe">الزئبق سام جداً. لا نلمسه ولا نفتح الثيرمومترات المكسورة.</div>
+    </div>
+    <div class="card">
+      <h3>تحدّي القياس</h3>
+      <p class="qtext" id="tAsk" style="font-size:22px"></p>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="tCheck">تحقّق</button></div>
+      <div class="fb" id="tFb" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div class="exp" id="exp3" hidden>
+    <div class="card">
+      <h3>بالون الهيليوم</h3>
+      <p>الهيليوم غاز عديم اللون، كثافته قليلة، ويُستخدم في نفخ البالونات. توقّع ماذا سيحدث عندما نترك البالونين، ثم اضغط «اترك البالونين» واسمع صوت الارتفاع.</p>
+      <div class="scene" id="scene">
+        <div class="balloon he" id="bHe">
+          <svg viewBox="0 0 96 150" aria-hidden="true"><ellipse cx="48" cy="46" rx="38" ry="44" fill="#d81b73"/><ellipse cx="34" cy="30" rx="9" ry="14" fill="#fff" opacity=".35"/><path d="M42 90h12l-6 9z" fill="#a8135a"/><path d="M48 99c-8 14 8 24 0 48" fill="none" class="bstr" stroke="#7b8c86" stroke-width="2"/><text x="48" y="56" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#fff">He</text></svg>
+        </div>
+        <div class="balloon air" id="bAir">
+          <svg viewBox="0 0 96 150" aria-hidden="true"><ellipse cx="48" cy="46" rx="38" ry="44" fill="#2f80ed"/><ellipse cx="34" cy="30" rx="9" ry="14" fill="#fff" opacity=".35"/><path d="M42 90h12l-6 9z" fill="#1e5db3"/><path d="M48 99c-8 14 8 24 0 48" fill="none" stroke="#7b8c86" stroke-width="2"/><text x="48" y="54" text-anchor="middle" font-family="Tajawal,sans-serif" font-weight="800" font-size="19" fill="#fff">هواء</text></svg>
+        </div>
+        <div class="floor"></div>
+      </div>
+      <p class="mcq-q" style="margin-top:12px">ماذا تتوقع لبالون الهيليوم عندما نتركه؟</p>
+      <div class="opts" id="predOpts">
+        <button type="button" class="opt" data-p="up">يرتفع في الهواء</button>
+        <button type="button" class="opt" data-p="stay">يبقى قرب الأرض</button>
+      </div>
+      <div class="row" style="margin-top:10px"><button type="button" class="btn" id="release" disabled>اترك البالونين</button><button type="button" class="btn ghost" id="resetB">أعد التجربة</button></div>
+      <div class="fb" id="bFb" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <article class="card">
+    <h3>للمشاهدة فقط</h3>
+    <p>هذه عناصر نراها في الصور فقط، ولا نلمسها في المختبر.</p>
+    <div class="cabinet">
+      <figure>
+        <svg viewBox="0 0 120 130" aria-hidden="true"><rect x="52" y="6" width="16" height="30" fill="#b9d6d8" stroke="#6b7f80" stroke-width="2"/><rect x="48" y="2" width="24" height="10" rx="2" fill="#a66a2c"/><circle cx="60" cy="78" r="42" fill="#c9d95a" fill-opacity=".75" stroke="#6b7f80" stroke-width="2.5"/><rect x="38" y="62" width="44" height="18" fill="#fff" stroke="#6b7f80"/><text x="60" y="75" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" fill="#12332d">Chlorine</text></svg>
+        <figcaption><b>الكلور <span class="en">Cl</span></b><br>غاز سام لونه أصفر مخضر</figcaption>
+        <span class="view">مشاهدة فقط</span>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="62" cy="96" rx="48" ry="18" fill="#4a4f55"/><ellipse cx="62" cy="92" rx="38" ry="12" fill="#2c3035"/><path d="M40 90c10-8 22-10 36-4 6 3 10 5 8 8-8 8-36 8-44-4z" fill="#c7d0d8"/><ellipse cx="60" cy="90" rx="14" ry="4" fill="#eef2f5"/><path d="M14 30l30 20" stroke="#7d8d96" stroke-width="9" stroke-linecap="round"/><path d="M52 58c1 8 2 14 4 20" stroke="#c7d0d8" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+        <figcaption><b>الزئبق <span class="en">Hg</span></b><br>سائل لونه فضي</figcaption>
+        <span class="view">مشاهدة فقط</span>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 120 130" aria-hidden="true"><defs><linearGradient id="gCan" x1="0" x2="1"><stop offset="0" stop-color="#8c949c"/><stop offset=".4" stop-color="#e9edf0"/><stop offset="1" stop-color="#7c858d"/></linearGradient></defs><rect x="18" y="12" width="38" height="104" rx="9" fill="url(#gCan)"/><rect x="62" y="36" width="38" height="80" rx="9" fill="url(#gCan)"/><ellipse cx="37" cy="14" rx="15" ry="4" fill="#aab2b9"/><ellipse cx="81" cy="38" rx="15" ry="4" fill="#aab2b9"/></svg>
+        <figcaption><b>الألمنيوم <span class="en">Al</span></b><br>صلب لونه فضي</figcaption>
+        <span class="view" style="background:var(--good-bg);color:var(--good-fg)">آمن للفحص</span>
+      </figure>
+    </div>
+  </article>
+
+  <div class="go"><a class="btn" href="#table">إلى الجدول الدوري ←</a></div>
+</section>
+
+<!-- 4. الجدول الدوري -->
+<section id="s-table" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">المحطة الرابعة</span>
+    <h2 class="sec-title">الجدول الدوري</h2>
+    <p class="lead">هنا العناصر الـ 118 مرتبة. اضغط على أي عنصر لتعرف رمزه واسمه وحالته.</p>
+  </div>
+
+  <div class="card info" id="info"></div>
+
+  <div class="card chal" id="chal">
+    <div class="ask" id="chalAsk">تحدّي: ابحث عن العنصر في الجدول. هل أنت جاهز؟</div>
+    <div class="row"><span class="badge" id="chalCount" hidden></span><button type="button" class="btn" id="chalBtn">ابدأ التحدّي</button></div>
+  </div>
+
+  <div class="row" style="justify-content:space-between">
+    <div class="seg" id="filters" role="group" aria-label="تصفية العناصر">
+      <button type="button" data-f="all" aria-pressed="true">الكل</button>
+      <button type="button" data-f="solid" aria-pressed="false">صلب</button>
+      <button type="button" data-f="liquid" aria-pressed="false">سائل</button>
+      <button type="button" data-f="gas" aria-pressed="false">غاز</button>
+      <button type="button" data-f="lesson" aria-pressed="false">عناصر الدرس</button>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--solid)"></i>صلب</span>
+    <span><i style="background:var(--liquid)"></i>سائل</span>
+    <span><i style="background:var(--gas)"></i>غاز</span>
+    <span><i style="background:var(--unk)"></i>غير معروف بعد</span>
+    <span><i class="ls"></i>عنصر من الدرس</span>
+  </div>
+  <div class="tbl-scroll" tabindex="0" aria-label="الجدول الدوري، مرّر أفقياً لرؤيته كاملاً"><div class="ptable" id="ptable"></div></div>
+  <div class="go"><a class="btn" href="#think">إلى فكّر ←</a></div>
+</section>
+
+<!-- 5. فكّر -->
+<section id="s-think" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">المحطة الخامسة</span>
+    <h2 class="sec-title">فكّر</h2>
+    <p class="lead">اكتب إجابتك أولاً، ثم اكشف الإجابة المقترحة وقارنها بإجابتك.</p>
+  </div>
+  <div class="stack think" id="thinkList"></div>
+  <div class="go"><a class="btn" href="#quiz">إلى الأسئلة ←</a></div>
+</section>
+
+<!-- 6. أسئلة -->
+<section id="s-quiz" class="panel" hidden>
+  <div class="sec-head">
+    <span class="eyebrow">المحطة الأخيرة</span>
+    <h2 class="sec-title">أسئلة</h2>
+    <p class="lead">اثنا عشر سؤالاً من الدرس. لكل إجابة صحيحة نجمة.</p>
+  </div>
+  <article class="card" id="quizBox"></article>
+</section>
+
+</main>
+
+<footer class="foot"><div class="wrap">إعداد المعلمة مارينا البقاعين<small>العلوم · الصف الخامس · الدرس الأول: العناصر الكيميائية</small></div></footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function el(tag,attrs){
+  var e=document.createElement(tag);attrs=attrs||{};
+  Object.keys(attrs).forEach(function(k){var v=attrs[k];
+    if(k==='class')e.className=v;
+    else if(v===true)e.setAttribute(k,'');
+    else if(v!==false&&v!=null)e.setAttribute(k,v);});
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];
+    if(c==null||c===false)continue;
+    if(Array.isArray(c)){c.forEach(function(x){e.append(x.nodeType?x:document.createTextNode(x))});}
+    else e.append(c.nodeType?c:document.createTextNode(c));}
+  return e;
+}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var SFX=(function(){
+  var ctx=null,master=null,on=true,lastT=0;
+  try{if(localStorage.getItem('sfx-off')==='1')on=false;}catch(e){}
+  function ac(){
+    if(!on)return null;
+    if(!ctx){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=.55;master.connect(ctx.destination);}catch(e){return null;}}
+    if(ctx.state==='suspended'){try{ctx.resume();}catch(e){}}
+    return ctx;
+  }
+  function tone(f,d,o){
+    var c=ac();if(!c)return;o=o||{};
+    var t=c.currentTime+(o.t||0),osc=c.createOscillator(),g=c.createGain(),att=o.att||Math.min(.01,d/3);
+    osc.type=o.type||'sine';osc.frequency.setValueAtTime(f,t);
+    if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.25,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    osc.connect(g);g.connect(master);osc.start(t);osc.stop(t+d+.05);
+  }
+  function noise(d,o){
+    var c=ac();if(!c)return;o=o||{};
+    var t=c.currentTime+(o.t||0),n=Math.max(1,Math.floor(c.sampleRate*d)),buf=c.createBuffer(1,n,c.sampleRate),data=buf.getChannelData(0),i;
+    for(i=0;i<n;i++)data[i]=Math.random()*2-1;
+    var src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),att=o.att||Math.min(.02,d/3);
+    src.buffer=buf;f.type=o.ftype||'bandpass';f.frequency.setValueAtTime(o.f||1000,t);
+    if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+d);
+    f.Q.value=o.q||1;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(o.vol||.2,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    src.connect(f);f.connect(g);g.connect(master);src.start(t);
+  }
+  function rnd(a,b){return a+Math.random()*(b-a);}
+
+  var api={
+    isOn:function(){return on;},
+    set:function(v){on=!!v;try{localStorage.setItem('sfx-off',on?'0':'1');}catch(e){}if(on)api.click();},
+    click:function(){tone(600,.05,{type:'triangle',vol:.12});},
+    ok:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.3,{t:i*.08,type:'triangle',vol:.18});});},
+    no:function(){tone(200,.25,{type:'sawtooth',vol:.08,to:140});},
+    sample:function(id){
+      var i;
+      if(id==='fe'){for(i=0;i<8;i++)noise(.05,{t:i*.045,f:rnd(3000,5000),q:2,vol:.12});}
+      else if(id==='cu'){tone(740,.9,{vol:.2});tone(1480,.6,{vol:.07});}
+      else if(id==='mg'){tone(1245,1,{vol:.17});tone(2490,.7,{vol:.06});tone(1870,.5,{vol:.05});}
+      else{tone(120,.22,{to:60,vol:.35});noise(.1,{f:300,ftype:'lowpass',vol:.15});}
+    },
+    therm:function(v){
+      var n=Date.now();if(n-lastT<90)return;lastT=n;
+      tone(200+v*5,.14,{type:'triangle',vol:.12});
+      if(v>=95){var i;for(i=0;i<4;i++)noise(.06,{t:i*.06,f:rnd(500,1400),q:3,vol:.12});}
+    },
+    balloonUp:function(){
+      tone(90,.25,{to:55,vol:.22});
+      noise(3,{f:400,to:2400,q:.8,vol:.16,att:.4});
+      tone(260,3,{to:900,vol:.05,att:.5});
+    }
+  };
+  return api;
+})();
+
+var CHEERS=['أحسنت!','ممتاز!','رائع جداً!','عمل مذهل!','أنت مبدع!','برافو عليك!','استمر، أنت متميز!','إجابة ذكية!'];
+var lastCheer=-1;
+function cheer(){var i;do{i=Math.floor(Math.random()*CHEERS.length);}while(i===lastCheer);lastCheer=i;return CHEERS[i];}
+function setFb(node,kind,text){
+  if(kind==='good'&&text){text=cheer()+' '+String(text).replace(/^(صحيح|أحسنت)[!.]\s*/,'');SFX.ok();}
+  else if(kind==='bad'&&text){SFX.no();}
+  node.className='fb'+(kind?' '+kind:'');node.textContent=text||'';
+}
+function shake(n){n.classList.remove('shake');void n.offsetWidth;n.classList.add('shake');}
+
+/* ---------- stars ---------- */
+var KEY='elements-adventure-v1',TOTAL=30,earned=new Set();
+try{var raw=localStorage.getItem(KEY);if(raw)JSON.parse(raw).forEach(function(k){earned.add(k)});}catch(e){}
+function renderStars(pop){
+  $('#starCount').textContent=earned.size;
+  if(pop){var b=$('#starBadge');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
+}
+function award(k){
+  if(earned.has(k))return false;
+  earned.add(k);
+  try{localStorage.setItem(KEY,JSON.stringify(Array.from(earned)));}catch(e){}
+  renderStars(true);return true;
+}
+renderStars(false);
+(function(){var sb=$('#sndBtn');function sync(){sb.setAttribute('aria-pressed',SFX.isOn()?'true':'false');sb.title=SFX.isOn()?'إيقاف الصوت':'تشغيل الصوت';}
+  sb.addEventListener('click',function(){SFX.set(!SFX.isOn());sync();});sync();})();
+
+/* ---------- tabs ---------- */
+var TABS=['learn','play','lab','table','think','quiz'];
+function show(id){
+  if(TABS.indexOf(id)<0)id='learn';
+  TABS.forEach(function(t){
+    $('#s-'+t).hidden=(t!==id);
+    var a=$('#tab-'+t);
+    if(t===id){a.setAttribute('aria-current','page');a.scrollIntoView({inline:'center',block:'nearest'});}
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange',function(){show(location.hash.slice(1));window.scrollTo(0,0);});
+show(location.hash.slice(1));
+
+/* ---------- reusable "أتحقق" question ---------- */
+function mcq(host,cfg){
+  var list=el('div',{class:'opts'}),fb=el('div',{class:'fb',role:'status','aria-live':'polite'}),done=false;
+  cfg.o.forEach(function(t,i){
+    var b=el('button',{type:'button',class:'opt'+(cfg.sym?' sym':'')},t);
+    b.addEventListener('click',function(){
+      if(done||b.disabled)return;
+      if(i===cfg.a){done=true;b.classList.add('good');setFb(fb,'good',cfg.w);award(cfg.key);
+        $$('.opt',list).forEach(function(x){x.disabled=true});}
+      else{b.classList.add('bad');b.disabled=true;setFb(fb,'bad','حاول مرة أخرى.');shake(b);}
+    });
+    list.append(b);
+  });
+  host.append(el('p',{class:'mcq-q'},el('span',{class:'tag'},'أتحقق'),cfg.q),list,fb);
+}
+mcq($('#chk1'),{q:'ما الوحدة الأساسية للمادة؟',o:['الذرة','الحالة','الرمز','اللون'],a:0,w:'صحيح. الذرة هي الوحدة الأساسية للمادة.',key:'chk-atom'});
+mcq($('#chk2'),{q:'ما رمز عنصر الهيدروجين؟',o:['H','He','Hg','N'],a:0,sym:true,w:'صحيح. رمز الهيدروجين H، ورمز الهيليوم He.',key:'chk-h'});
+
+/* ---------- zoom lens ---------- */
+(function(){
+  var g=$('#latt'),d=22,html='';
+  for(var r=-19;r<=19;r++){for(var c=-19;c<=19;c++){
+    html+='<circle cx="'+((c+(Math.abs(r)%2)*.5)*d).toFixed(1)+'" cy="'+(r*d*.866).toFixed(1)+'" r="'+(d*.46).toFixed(1)+'"/>';}}
+  g.innerHTML=html;
+  var cur='cu',seenHi={cu:false,ag:false};
+  var caps={
+    cu:'ذرات النحاس متشابهة في الشكل والحجم، وكلها من نوع واحد.',
+    ag:'ذرات الفضة متشابهة مع بعضها، لكنها تختلف عن ذرات النحاس.'
+  };
+  function upd(){
+    var v=+$('#zoomRange').value,s=.25+(v/100)*.85,op=Math.min(1,Math.max(0,(v-12)/25));
+    $('#lattScale').setAttribute('transform','translate(270 105) scale('+s.toFixed(3)+')');
+    g.setAttribute('opacity',op);
+    var t;
+    if(v<12)t='بالعين المجرّدة نرى قطعة ملساء، ولا نرى الذرات. كبّر بالمنزلق.';
+    else if(v<60)t='بالمجهر تظهر نقاط صغيرة جداً. كبّر أكثر.';
+    else t=caps[cur];
+    $('#zoomCap').textContent=t;
+    if(v>=85){seenHi[cur]=true;if(seenHi.cu&&seenHi.ag)award('zoom');}
+  }
+  function pick(k){
+    cur=k;
+    $('#objCu').style.display=k==='cu'?'':'none';
+    $('#objAg').style.display=k==='ag'?'':'none';
+    g.setAttribute('fill',k==='cu'?'url(#atomCu)':'url(#atomAg)');
+    $('#lensBase').setAttribute('fill',k==='cu'?'#c97a42':'#cfd6dc');
+    $('#zCu').setAttribute('aria-pressed',k==='cu');
+    $('#zAg').setAttribute('aria-pressed',k==='ag');
+    upd();
+  }
+  $('#zoomRange').addEventListener('input',upd);
+  $('#zCu').addEventListener('click',function(){pick('cu')});
+  $('#zAg').addEventListener('click',function(){pick('ag')});
+  pick('cu');
+})();
+
+/* ---------- sort by state ---------- */
+(function(){
+  var SORT=[
+    {n:'النحاس',s:'Cu',st:'solid',h:'نراه سلكاً صلباً.'},
+    {n:'الحديد',s:'Fe',st:'solid',h:'برادة الحديد صلبة.'},
+    {n:'المغنيسيوم',s:'Mg',st:'solid',h:'شريط المغنيسيوم صلب.'},
+    {n:'الألمنيوم',s:'Al',st:'solid',h:'علب الألمنيوم صلبة.'},
+    {n:'الكربون',s:'C',st:'solid',h:'الفحم والماس صلبان.'},
+    {n:'الهيدروجين',s:'H',st:'gas',h:'من العناصر الغازية.'},
+    {n:'الأكسجين',s:'O',st:'gas',h:'نتنفسه، وهو غاز.'},
+    {n:'الكلور',s:'Cl',st:'gas',h:'غاز سام لونه أصفر مخضر.'},
+    {n:'الهيليوم',s:'He',st:'gas',h:'يملأ البالونات.'},
+    {n:'الزئبق',s:'Hg',st:'liquid',h:'سائل فضي في الثيرمومتر.'}
+  ];
+  var LBL={solid:'صلب',liquid:'سائل',gas:'غاز'};
+  var sel=null,placed={};
+  function render(){
+    var pool=$('#sortPool');pool.innerHTML='';
+    SORT.forEach(function(it,i){
+      if(placed[i])return;
+      var b=el('button',{type:'button',class:'chip'+(sel===i?' sel':'')},el('span',{class:'sym'},it.s),it.n);
+      b.addEventListener('click',function(){sel=(sel===i?null:i);render();});
+      pool.append(b);
+    });
+    ['solid','liquid','gas'].forEach(function(k){
+      var list=$('#bin-'+k+' .binlist');list.innerHTML='';
+      SORT.forEach(function(it,i){if(placed[i]===k)list.append(el('span',{class:'chip mini'},el('span',{class:'sym'},it.s),it.n));});
+    });
+    var n=Object.keys(placed).length;
+    $('#sortCount').textContent=n+' / '+SORT.length;
+    if(n===SORT.length){setFb($('#sortFb'),'good','أحسنت! رتّبت العناصر كلها. معظم العناصر صلبة، والزئبق سائل، وبعضها غاز.');award('sort');}
+  }
+  ['solid','liquid','gas'].forEach(function(k){
+    var bin=$('#bin-'+k);
+    bin.addEventListener('click',function(){
+      var fb=$('#sortFb');
+      if(sel===null){setFb(fb,'bad','اختر عنصراً من الأعلى أولاً.');return;}
+      var it=SORT[sel];
+      if(it.st===k){placed[sel]=k;sel=null;setFb(fb,'good','صحيح! '+it.n+' عنصر '+LBL[k]+'.');render();}
+      else{setFb(fb,'bad','ليس هنا. تلميح: '+it.h);shake(bin);}
+    });
+  });
+  $('#sortReset').addEventListener('click',function(){sel=null;placed={};setFb($('#sortFb'),'','');render();});
+  render();
+})();
+
+/* ---------- symbol writing rule ---------- */
+(function(){
+  var R=[
+    {n:'الهيليوم',en:'Helium',ok:'He',o:['HE','he','He','hE']},
+    {n:'الكالسيوم',en:'Calcium',ok:'Ca',o:['ca','CA','Ca','cA']},
+    {n:'المغنيسيوم',en:'Magnesium',ok:'Mg',o:['mG','Mg','MG','mg']},
+    {n:'الألمنيوم',en:'Aluminium',ok:'Al',o:['AL','al','aL','Al']}
+  ];
+  var i=0,box=$('#symBox');
+  function render(){
+    box.innerHTML='';
+    if(i>=R.length){
+      box.append(el('div',{class:'fb good'},'أتقنت القاعدة: الحرف الأول كبير والثاني صغير.'),
+        el('button',{type:'button',class:'btn ghost',onclick:null},'أعد الجولة'));
+      box.lastChild.addEventListener('click',function(){i=0;render();});
+      award('symrule');return;
+    }
+    var q=R[i],opts=el('div',{class:'opts'}),fb=el('div',{class:'fb',role:'status','aria-live':'polite'}),done=false;
+    shuffle(q.o).forEach(function(t){
+      var b=el('button',{type:'button',class:'opt sym'},t);
+      b.addEventListener('click',function(){
+        if(done||b.disabled)return;
+        if(t===q.ok){done=true;b.classList.add('good');setFb(fb,'good','صحيح! رمز '+q.n+' هو '+q.ok+'.');
+          $$('.opt',opts).forEach(function(x){x.disabled=true});
+          var nx=el('button',{type:'button',class:'btn'},i===R.length-1?'إنهاء':'التالي');
+          nx.addEventListener('click',function(){i++;render();});
+          box.append(nx);}
+        else{b.classList.add('bad');b.disabled=true;setFb(fb,'bad','انتبه إلى الحرف الكبير والحرف الصغير.');shake(b);}
+      });
+      opts.append(b);
+    });
+    box.append(el('div',{class:'badge'},(i+1)+' / '+R.length),
+      el('div',{class:'nm'},q.n+' ',el('span',{class:'en'},q.en)),opts,fb);
+  }
+  render();
+})();
+
+/* ---------- latin matching ---------- */
+(function(){
+  var L=[{l:'Natrium',a:'الصوديوم',s:'Na'},{l:'Kalium',a:'البوتاسيوم',s:'K'},{l:'Ferrum',a:'الحديد',s:'Fe'}];
+  var arOrder=shuffle([0,1,2]),selL=null,selA=null,done={},box=$('#latinBox'),fb=$('#latinFb');
+  function render(){
+    box.innerHTML='';
+    var left=el('div',{style:'display:grid;gap:8px'}),right=el('div',{style:'display:grid;gap:8px'});
+    L.forEach(function(x,i){
+      var b=el('button',{type:'button',class:'opt latin'+(selL===i?' sel':'')+(done[i]?' done':'')},done[i]?x.l+' → '+x.s:x.l);
+      b.disabled=!!done[i];
+      b.addEventListener('click',function(){selL=i;check();});
+      left.append(b);
+    });
+    arOrder.forEach(function(i){
+      var x=L[i];
+      var b=el('button',{type:'button',class:'opt'+(selA===i?' sel':'')+(done[i]?' done':'')},x.a);
+      b.disabled=!!done[i];
+      b.addEventListener('click',function(){selA=i;check();});
+      right.append(b);
+    });
+    box.append(left,right);
+  }
+  function check(){
+    if(selL!==null&&selA!==null){
+      if(selL===selA){done[selL]=true;setFb(fb,'good','صحيح! رمز '+L[selL].a+' هو '+L[selL].s+'، من الاسم '+L[selL].l+'.');
+        if(Object.keys(done).length===L.length){setFb(fb,'good','أحسنت! وصلت الأسماء اللاتينية الثلاثة برموزها.');award('latin');}}
+      else{setFb(fb,'bad','ليسا متطابقين. حاول مرة أخرى.');shake(box);}
+      selL=null;selA=null;
+    }
+    render();
+  }
+  render();
+})();
+
+/* ---------- lab: switch experiments ---------- */
+$$('[data-exp]').forEach(function(b){
+  b.addEventListener('click',function(){
+    $$('[data-exp]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});SFX.click();
+    ['1','2','3'].forEach(function(n){$('#exp'+n).hidden=(n!==b.getAttribute('data-exp'));});
+  });
+});
+
+/* ---------- lab 1: خصائص العناصر ---------- */
+(function(){
+  function rnd(seed){var s=seed;return function(){s=(s*16807)%2147483647;return s/2147483647;};}
+  function dish(){return '<ellipse class="dish" cx="70" cy="76" rx="60" ry="17" stroke-width="2"/><ellipse cx="70" cy="72" rx="50" ry="11" fill="none" stroke="var(--line)" stroke-width="1.5"/>';}
+  var ICON={
+    fe:function(){var r=rnd(7),s='';for(var i=0;i<56;i++){var a=r()*6.283,q=Math.sqrt(r());
+        s+='<circle cx="'+(70+Math.cos(a)*q*42).toFixed(1)+'" cy="'+(70+Math.sin(a)*q*8-(1-q)*7).toFixed(1)+'" r="'+(1.4+r()*1.3).toFixed(1)+'" fill="'+(r()>.5?'#3a4046':'#5c646c')+'"/>';}
+      return '<svg viewBox="0 0 140 100" aria-hidden="true">'+dish()+s+'</svg>';},
+    cu:function(){var s='';for(var i=0;i<5;i++)s+='<ellipse cx="'+(38+i*14)+'" cy="58" rx="13" ry="21" fill="none" stroke="#7a3a16" stroke-width="6"/><ellipse cx="'+(38+i*14)+'" cy="58" rx="13" ry="21" fill="none" stroke="#c26a33" stroke-width="3.5"/>';
+      return '<svg viewBox="0 0 140 100" aria-hidden="true">'+dish()+s+'<path d="M104 58h22" stroke="#7a3a16" stroke-width="6" stroke-linecap="round"/><path d="M104 58h22" stroke="#c26a33" stroke-width="3.5" stroke-linecap="round"/></svg>';},
+    mg:function(){return '<svg viewBox="0 0 140 100" aria-hidden="true">'+dish()+'<path d="M20 64C40 20 62 24 72 56S106 88 124 40" fill="none" stroke="#6b757d" stroke-width="12" stroke-linecap="round"/><path d="M20 64C40 20 62 24 72 56S106 88 124 40" fill="none" stroke="#eef2f5" stroke-width="8" stroke-linecap="round"/></svg>';},
+    c:function(){return '<svg viewBox="0 0 140 100" aria-hidden="true">'+dish()+'<path d="M38 74l12-26 22-6 12 18-8 18z" fill="#1b1b1e"/><path d="M80 76l10-20 18 2 5 14-12 8z" fill="#2c2c31"/><path d="M52 50l8-4M92 60l8-1M44 68l10 3" stroke="#6d7077" stroke-width="2" stroke-linecap="round"/></svg>';}
+  };
+  var S=[
+    {id:'fe',n:'برادة الحديد',sym:'Fe',color:'رمادي داكن',shape:'برادة',state:'صلب',snd:'خشخشة حبيبات صغيرة'},
+    {id:'cu',n:'سلك النحاس',sym:'Cu',color:'بني محمر',shape:'سلك',state:'صلب',snd:'رنين معدني هادئ'},
+    {id:'mg',n:'شريط المغنيسيوم',sym:'Mg',color:'فضي لامع',shape:'شريط',state:'صلب',snd:'رنين معدني حاد'},
+    {id:'c',n:'الكربون',sym:'C',color:'أسود',shape:'قطع صلبة',state:'صلب',snd:'طرقة مكتومة'}
+  ];
+  var COLORS=['أسود','رمادي داكن','فضي لامع','بني محمر'],SHAPES=['برادة','سلك','شريط','قطع صلبة'];
+  var seen={},cmpDone=false,concl=null;
+  var box=$('#samples');
+  S.forEach(function(x){
+    var b=el('button',{type:'button',class:'sample','data-id':x.id,'aria-label':'افحص '+x.n},el('span',{class:'seen'},'✓'),'',el('span',{class:'ico'}),el('span',null,x.n));
+    b.querySelector('.ico').innerHTML=ICON[x.id]();
+    b.addEventListener('click',function(){
+      seen[x.id]=true;SFX.sample(x.id);
+      $$('.sample',box).forEach(function(s){s.classList.toggle('sel',s===b);});
+      b.classList.add('looked');
+      var ins=$('#inspect');ins.className='inspect';
+      ins.innerHTML=ICON[x.id]()+'<dl><dt>العنصر</dt><dd>'+x.n+'</dd><dt>الرمز</dt><dd class="en" style="color:var(--ink)">'+x.sym+'</dd><dt>اللون</dt><dd>'+x.color+'</dd><dt>الشكل</dt><dd>'+x.shape+'</dd><dt>الحالة</dt><dd>'+x.state+'</dd><dt>الصوت</dt><dd>'+x.snd+'</dd></dl>';
+      var n=Object.keys(seen).length;
+      $('#lk1').textContent=n+' / 4 عيّنات';
+      if(n===4)unlock(2);
+    });
+    box.append(b);
+  });
+  $('#lk1').textContent='0 / 4 عيّنات';
+  function unlock(n){
+    var st=$('#st'+n);st.classList.remove('locked');st.inert=false;$('#lk'+n).textContent='';
+    var prev=$('#st'+(n-1));prev.classList.add('done');
+    if(n===2)$('#lk1').textContent='تم ✓';
+    if(n===3)$('#lk2').textContent='تم ✓';
+    if(n===4){$('#lk3').textContent='تم ✓';buildReport();}
+  }
+  /* compare table */
+  var cmp=$('#cmp');
+  cmp.append(el('span',{class:'hd'},'العيّنة'),el('span',{class:'hd'},'اللون'),el('span',{class:'hd'},'الشكل'));
+  S.forEach(function(x){
+    var c=el('select',{id:'cc-'+x.id,'aria-label':'لون '+x.n},el('option',{value:''},'اختر...'));
+    COLORS.forEach(function(t){c.append(el('option',{value:t},t))});
+    var s=el('select',{id:'cs-'+x.id,'aria-label':'شكل '+x.n},el('option',{value:''},'اختر...'));
+    SHAPES.forEach(function(t){s.append(el('option',{value:t},t))});
+    cmp.append(el('b',null,x.n),c,s);
+  });
+  $('#cmpCheck').addEventListener('click',function(){
+    var ok=0,empty=false;
+    S.forEach(function(x){
+      var c=$('#cc-'+x.id),s=$('#cs-'+x.id);
+      if(!c.value||!s.value)empty=true;
+      var a=c.value===x.color,b=s.value===x.shape;
+      c.className=c.value?(a?'ok':'no'):'';s.className=s.value?(b?'ok':'no'):'';
+      if(a&&b)ok++;
+    });
+    var fb=$('#cmpFb');
+    if(empty){setFb(fb,'bad','أكمل اللون والشكل لكل عيّنة.');return;}
+    if(ok===4){setFb(fb,'good','أحسنت! جدولك صحيح.');if(!cmpDone){cmpDone=true;award('lab-compare');unlock(3);}}
+    else setFb(fb,'bad','بعض الإجابات تحتاج مراجعة. ارجع إلى العيّنات وافحصها مرة أخرى.');
+  });
+  /* conclude */
+  $$('#conclOpts .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var fb=$('#conclFb');
+      if(b.getAttribute('data-c')==='diff'){
+        b.classList.add('good');setFb(fb,'good','صحيح. لكل عنصر خصائص تخصّه، مثل اللون والشكل.');
+        $$('#conclOpts .opt').forEach(function(x){x.disabled=true});
+        if(!concl){concl=true;award('lab-conclude');unlock(4);}
+      }else{b.classList.add('bad');b.disabled=true;setFb(fb,'bad','انظر إلى جدولك. هل تشابهت الألوان والأشكال؟');shake(b);}
+    });
+  });
+  /* report + talk */
+  function reportText(){
+    var t='ورقة نتائج التجربة: خصائص العناصر\n';
+    S.forEach(function(x){t+='- '+x.n+' ('+x.sym+'): اللون '+x.color+'، الشكل '+x.shape+'.\n';});
+    t+='الاستنتاج: العناصر مختلفة في خصائصها.';
+    return t;
+  }
+  function buildReport(){$('#report').textContent=reportText();}
+  $('#copyReport').addEventListener('click',function(){
+    var m=$('#copyMsg');
+    function ok(){m.hidden=false;m.textContent='تم النسخ';setTimeout(function(){m.hidden=true},1800);}
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents($('#report'));
+      var s=window.getSelection();s.removeAllRanges();s.addRange(r);
+      m.hidden=false;m.textContent='حدّد النص وانسخه';
+    }
+    try{navigator.clipboard.writeText(reportText()).then(ok,fallback);}catch(e){fallback();}
+  });
+  $$('#talk input').forEach(function(c){
+    c.addEventListener('change',function(){
+      var all=$$('#talk input').every(function(x){return x.checked});
+      if(all){setFb($('#talkFb'),'good','أحسنت! أنهيت التجربة الأولى بخطواتها الأربع.');award('lab-talk');}
+      else setFb($('#talkFb'),'','');
+    });
+  });
+})();
+
+/* ---------- lab 2: thermometer ---------- */
+(function(){
+  var ticks=$('#ticks'),html='';
+  for(var t=0;t<=100;t+=10){var y=240-t*2.04;
+    html+='<line class="tick" x1="94" y1="'+y+'" x2="104" y2="'+y+'"/><text class="tlabel" x="108" y="'+(y+4)+'">'+t+'</text>';}
+  ticks.innerHTML=html;
+  function upd(){
+    var v=+$('#tRange').value;
+    $('#tVal').textContent=v;
+    var h=16+v*2.04;
+    $('#mercCol').setAttribute('y',240-v*2.04);$('#mercCol').setAttribute('height',h);
+    var c=v<20?'الجو بارد، والعمود الفضي منخفض.':v<60?'ترتفع الحرارة، فيرتفع الزئبق في الأنبوب.':'الحرارة عالية، والزئبق قريب من أعلى الأنبوب.';
+    $('#tCap').textContent=c;
+  }
+  $('#tRange').addEventListener('input',function(){upd();SFX.therm(+$('#tRange').value);});upd();
+  var T=[{t:0,q:'اضبط الثيرمومتر على درجة تجمّد الماء.'},{t:37,q:'اضبطه على درجة حرارة جسم الإنسان السليم.'},{t:100,q:'اضبطه على درجة غليان الماء.'}];
+  var i=0;
+  function ask(){$('#tAsk').textContent=i<T.length?T[i].q:'أحسنت! أنهيت تحدّي القياس.';
+    $('#tCheck').disabled=i>=T.length;}
+  $('#tCheck').addEventListener('click',function(){
+    var v=+$('#tRange').value,fb=$('#tFb');
+    if(Math.abs(v-T[i].t)<=1){
+      setFb(fb,'good','صحيح! '+T[i].t+' °C.');i++;
+      if(i>=T.length)award('thermo');
+      ask();
+    }else{setFb(fb,'bad',v<T[i].t?'ارفع الحرارة أكثر.':'اخفض الحرارة قليلاً.');}
+  });
+  ask();
+})();
+
+/* ---------- lab 3: helium balloon ---------- */
+(function(){
+  var pred=null,released=false;
+  $$('#predOpts .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(released)return;
+      pred=b.getAttribute('data-p');
+      $$('#predOpts .opt').forEach(function(x){x.classList.toggle('good',x===b)});
+      $('#release').disabled=false;SFX.click();
+    });
+  });
+  $('#release').addEventListener('click',function(){
+    if(released||!pred)return;
+    released=true;$('#release').disabled=true;
+    $('#bHe').classList.add('up');SFX.balloonUp();
+    var fb=$('#bFb');
+    var right=pred==='up';
+    setTimeout(function(){
+      setFb(fb,right?'good':'bad',(right?'توقّعك صحيح. ':'توقّعك يختلف عن النتيجة. ')+'ارتفع بالون الهيليوم لأن كثافة الهيليوم قليلة، وبقي بالون الهواء قرب الأرض.');
+      if(right)award('balloon');
+    },700);
+  });
+  $('#resetB').addEventListener('click',function(){
+    released=false;pred=null;
+    $('#bHe').classList.remove('up');SFX.click();
+    $$('#predOpts .opt').forEach(function(x){x.classList.remove('good')});
+    $('#release').disabled=true;setFb($('#bFb'),'','');
+  });
+})();
+
+/* ---------- periodic table ---------- */
+(function(){
+  var RAW='H:Hydrogen He:Helium Li:Lithium Be:Beryllium B:Boron C:Carbon N:Nitrogen O:Oxygen F:Fluorine Ne:Neon Na:Sodium Mg:Magnesium Al:Aluminium Si:Silicon P:Phosphorus S:Sulfur Cl:Chlorine Ar:Argon K:Potassium Ca:Calcium Sc:Scandium Ti:Titanium V:Vanadium Cr:Chromium Mn:Manganese Fe:Iron Co:Cobalt Ni:Nickel Cu:Copper Zn:Zinc Ga:Gallium Ge:Germanium As:Arsenic Se:Selenium Br:Bromine Kr:Krypton Rb:Rubidium Sr:Strontium Y:Yttrium Zr:Zirconium Nb:Niobium Mo:Molybdenum Tc:Technetium Ru:Ruthenium Rh:Rhodium Pd:Palladium Ag:Silver Cd:Cadmium In:Indium Sn:Tin Sb:Antimony Te:Tellurium I:Iodine Xe:Xenon Cs:Caesium Ba:Barium La:Lanthanum Ce:Cerium Pr:Praseodymium Nd:Neodymium Pm:Promethium Sm:Samarium Eu:Europium Gd:Gadolinium Tb:Terbium Dy:Dysprosium Ho:Holmium Er:Erbium Tm:Thulium Yb:Ytterbium Lu:Lutetium Hf:Hafnium Ta:Tantalum W:Tungsten Re:Rhenium Os:Osmium Ir:Iridium Pt:Platinum Au:Gold Hg:Mercury Tl:Thallium Pb:Lead Bi:Bismuth Po:Polonium At:Astatine Rn:Radon Fr:Francium Ra:Radium Ac:Actinium Th:Thorium Pa:Protactinium U:Uranium Np:Neptunium Pu:Plutonium Am:Americium Cm:Curium Bk:Berkelium Cf:Californium Es:Einsteinium Fm:Fermium Md:Mendelevium No:Nobelium Lr:Lawrencium Rf:Rutherfordium Db:Dubnium Sg:Seaborgium Bh:Bohrium Hs:Hassium Mt:Meitnerium Ds:Darmstadtium Rg:Roentgenium Cn:Copernicium Nh:Nihonium Fl:Flerovium Mc:Moscovium Lv:Livermorium Ts:Tennessine Og:Oganesson';
+  var EL=RAW.split(' ').map(function(x,i){var p=x.split(':');return {z:i+1,s:p[0],en:p[1]};});
+  var AR={H:'الهيدروجين',He:'الهيليوم',Li:'الليثيوم',Be:'البيريليوم',B:'البورون',C:'الكربون',N:'النيتروجين',O:'الأكسجين',F:'الفلور',Ne:'النيون',Na:'الصوديوم',Mg:'المغنيسيوم',Al:'الألمنيوم',Si:'السيليكون',P:'الفسفور',S:'الكبريت',Cl:'الكلور',Ar:'الأرغون',K:'البوتاسيوم',Ca:'الكالسيوم',Ti:'التيتانيوم',Cr:'الكروم',Mn:'المنغنيز',Fe:'الحديد',Co:'الكوبالت',Ni:'النيكل',Cu:'النحاس',Zn:'الخارصين',Br:'البروم',Kr:'الكريبتون',Ag:'الفضة',Sn:'القصدير',I:'اليود',Xe:'الزينون',Au:'الذهب',Pt:'البلاتين',Hg:'الزئبق',Pb:'الرصاص',U:'اليورانيوم'};
+  var LAT={Na:'Natrium',K:'Kalium',Fe:'Ferrum',Cu:'Cuprum',Ag:'Argentum',Au:'Aurum',Pb:'Plumbum',Hg:'Hydrargyrum'};
+  var FACT={
+    H:'عنصر غازي، رمزه حرف واحد.',
+    He:'غاز عديم اللون، كثافته قليلة، ويُستخدم في نفخ البالونات.',
+    C:'عنصر صلب يوجد حراً في الطبيعة على شكل جرافيت أو ماس.',
+    N:'عنصر غازي.',O:'عنصر غازي نتنفسه.',
+    Cl:'غاز سام لونه أصفر مخضر.',
+    Na:'عنصر صلب، ورمزه مأخوذ من اسمه اللاتيني Natrium.',
+    K:'عنصر صلب، ورمزه مأخوذ من اسمه اللاتيني Kalium.',
+    Ca:'يشترك مع الكربون في الحرف الأول، فأُضيف حرف صغير إلى رمزه.',
+    Fe:'عنصر صلب، ورمزه مأخوذ من اسمه اللاتيني Ferrum.',
+    Al:'عنصر صلب لونه فضي، يدخل في صناعة الشبابيك والمطابخ، ويوصل الكهرباء.',
+    Hg:'عنصر سائل لونه فضي، سام جداً، يدخل في صناعة الثيرمومتر.',
+    Mg:'عنصر صلب عند درجة حرارة الغرفة.',
+    Cu:'عنصر صلب، ذراته متشابهة في الشكل والحجم.',
+    Ag:'عنصر صلب، ذراته تختلف عن ذرات النحاس.'
+  };
+  var GAS=[1,2,7,8,9,10,17,18,36,54,86],LIQ=[35,80];
+  function stateOf(z){if(GAS.indexOf(z)>=0)return 'gas';if(LIQ.indexOf(z)>=0)return 'liquid';if(z===85||z===87||z>=100)return 'unk';return 'solid';}
+  var SL={solid:'صلب',liquid:'سائل',gas:'غاز',unk:'غير معروفة بعد'};
+  function pos(z){
+    if(z===1)return[1,1];if(z===2)return[1,18];
+    if(z<=4)return[2,z-2];if(z<=10)return[2,z+8];
+    if(z<=12)return[3,z-10];if(z<=18)return[3,z];
+    if(z<=36)return[4,z-18];if(z<=54)return[5,z-36];
+    if(z<=56)return[6,z-54];if(z<=71)return[9,z-54];if(z<=86)return[6,z-68];
+    if(z<=88)return[7,z-86];if(z<=103)return[10,z-86];return[7,z-100];
+  }
+  var grid=$('#ptable'),cells={},selZ=null,chal=null;
+  EL.forEach(function(e){
+    var p=pos(e.z),st=stateOf(e.z),lesson=FACT.hasOwnProperty(e.s);
+    var c=el('button',{type:'button',class:'cell st-'+st+(lesson?' lesson':''),style:'grid-row:'+p[0]+';grid-column:'+p[1],'aria-label':e.en+' '+e.s+' '+e.z},
+      el('span',{class:'z'},String(e.z)),el('span',{class:'s'},e.s));
+    c.addEventListener('click',function(){onCell(e);});
+    cells[e.z]=c;grid.append(c);
+  });
+  grid.append(el('div',{class:'cell ph',style:'grid-row:6;grid-column:3'},'57–71'),el('div',{class:'cell ph',style:'grid-row:7;grid-column:3'},'89–103'));
+  function showInfo(e){
+    var st=stateOf(e.z),ar=AR[e.s],box=$('#info');
+    box.innerHTML='';
+    var tile=el('div',{class:'tile st-'+st+' '},e.s);
+    tile.style.background='var(--'+(st==='unk'?'unk':st)+')';
+    var syn=(e.z===43||e.z===61||e.z>=93)?'حضّره العلماء في المختبر':'يوجد في الطبيعة';
+    var det=el('div',null,
+      el('h3',null,(ar?ar+' ':''),el('span',{class:'en'},e.en)),
+      el('div',{class:'meta'},el('span',{class:'badge'},'العدد الذري '+e.z),el('span',{class:'badge'},'الحالة: '+SL[st]),el('span',{class:'badge'},syn)),
+      LAT[e.s]?el('p',null,'الاسم اللاتيني: ',el('span',{class:'en'},LAT[e.s])):null,
+      FACT[e.s]?el('p',null,FACT[e.s]):null);
+    box.append(tile,det);
+  }
+  function selectCell(e){
+    if(selZ)cells[selZ].classList.remove('sel');
+    selZ=e.z;cells[e.z].classList.add('sel');
+  }
+  $('#info').append(el('p',{style:'grid-column:1/-1;text-align:center;font-weight:700'},'اضغط على أي عنصر في الجدول لتعرف معلوماته.'));
+  /* challenge */
+  var LESSON=EL.filter(function(e){return FACT.hasOwnProperty(e.s)});
+  var rounds=[],ri=0,solved=0;
+  function nextRound(){
+    if(ri>=rounds.length){
+      $('#chal').classList.remove('on');chal=null;
+      $('#chalAsk').textContent='أحسنت! وجدت كل العناصر.';
+      $('#chalBtn').textContent='العب مرة أخرى';
+      award('table-find');return;
+    }
+    var r=rounds[ri];
+    $('#chalAsk').textContent=r.byName?'اضغط على عنصر: '+AR[r.e.s]:'اضغط على العنصر الذي رمزه: '+r.e.s;
+    $('#chalCount').textContent=(ri+1)+' / '+rounds.length;
+  }
+  $('#chalBtn').addEventListener('click',function(){
+    rounds=shuffle(LESSON).slice(0,6).map(function(e,i){return {e:e,byName:i%2===0};});
+    ri=0;chal=true;$('#chal').classList.add('on');$('#chalCount').hidden=false;
+    $('#chalBtn').textContent='ابدأ من جديد';
+    $$('#filters button').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')==='all')});
+    grid.className='ptable';
+    nextRound();
+  });
+  function onCell(e){
+    selectCell(e);
+    if(chal&&ri<rounds.length){
+      if(e.z===rounds[ri].e.z){showInfo(e);ri++;nextRound();}
+      else{shake(cells[e.z]);$('#chalAsk').textContent='ليس هذا. حاول مرة أخرى. '+(rounds[ri].byName?'ابحث عن: '+AR[rounds[ri].e.s]:'ابحث عن الرمز: '+rounds[ri].e.s);}
+    }else showInfo(e);
+  }
+  /* filters */
+  $$('#filters button').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('#filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      var f=b.getAttribute('data-f');
+      grid.className='ptable'+(f==='all'?'':' f-'+f);
+    });
+  });
+  window.__elCount=EL.length;
+})();
+
+/* ---------- think ---------- */
+(function(){
+  var T=[
+    {q:'ارتفعت بالونات الهيليوم في الهواء. لماذا؟',a:'لأن الهيليوم غاز عديم اللون وكثافته قليلة، ولذلك يُستخدم في نفخ البالونات.'},
+    {q:'نريد صنع ثيرمومتر لقياس درجة الحرارة. هل نختار الحديد أم الزئبق؟ ولماذا؟',a:'نختار الزئبق، لأنه عنصر سائل لونه فضي، وهو يدخل في صناعة الثيرمومتر. أما الحديد فهو صلب.'},
+    {q:'ما الذي يتشابه وما الذي يختلف بين ذرات النحاس وذرات الفضة؟',a:'ذرات كل عنصر متشابهة مع بعضها في الشكل والحجم. لكن ذرات الفضة تختلف عن ذرات النحاس.'},
+    {q:'يبدأ اسم الكربون واسم الكالسيوم بالحرف C. كيف نفرّق بين رمزيهما؟',a:'رمز الكربون C، ورمز الكالسيوم Ca. الحرف الأول كبير، ونضيف حرفاً صغيراً للعنصر المكتشف لاحقاً.'},
+    {q:'لماذا لا نلمس غاز الكلور ولا الزئبق في المختبر؟',a:'لأن الكلور غاز سام لونه أصفر مخضر، والزئبق سائل سام جداً. نراهما في الصور فقط.'},
+    {q:'رمز الصوديوم Na ورمز الحديد Fe، ولا يشبهان اسميهما العربيين. لماذا؟',a:'لأن الرمز يؤخذ من اسم العنصر بالإنجليزية أو باللاتينية. الصوديوم Natrium والحديد Ferrum بالاسم اللاتيني.'}
+  ];
+  var host=$('#thinkList');
+  T.forEach(function(t,i){
+    var ta=el('textarea',{id:'think-'+i,'aria-label':'إجابتك',placeholder:'اكتب إجابتك هنا'});
+    var ans=el('div',{class:'answer',hidden:true},el('b',null,'إجابة مقترحة: '),t.a);
+    var show=el('button',{type:'button',class:'btn ghost'},'اكشف الإجابة المقترحة');
+    var star=el('button',{type:'button',class:'btn',hidden:true},'إجابتي قريبة منها');
+    var fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+    show.addEventListener('click',function(){ans.hidden=false;star.hidden=false;show.disabled=true;});
+    star.addEventListener('click',function(){star.disabled=true;setFb(fb,'good','أحسنت! تفكير جيد.');award('think-'+i);});
+    host.append(el('article',{class:'card'},el('h3',null,'فكّر '+(i+1)),el('p',{style:'font-weight:700;margin-bottom:8px'},t.q),ta,el('div',{class:'row',style:'margin-block:8px'},show,star),ans,fb));
+  });
+})();
+
+/* ---------- quiz ---------- */
+(function(){
+  var Q=[
+    {q:'ما الوحدة الأساسية للمادة؟',o:['الذرة','العنصر','الرمز','الحالة'],a:0,w:'الذرة هي الوحدة الأساسية للمادة.'},
+    {q:'هل يمكننا رؤية الذرة بالعين المجرّدة؟',o:['نعم، دائماً','لا','نعم، إذا كانت كبيرة','أحياناً'],a:1,w:'لا نستطيع رؤية الذرات بالعين المجرّدة.'},
+    {q:'العنصر مادة نقية تتكوّن من:',o:['نوع واحد من الذرات','أنواع مختلفة من الذرات','ذرة واحدة فقط','جسيمات كبيرة'],a:0,w:'العنصر مادة نقية من نوع واحد من الذرات.'},
+    {q:'كم بلغ عدد العناصر؟',o:['118','108','188','81'],a:0,sym:true,w:'بلغ عدد العناصر 118 عنصراً.'},
+    {q:'أي العناصر التالية يوجد في الحالة السائلة؟',o:['الزئبق','الحديد','الأكسجين','النحاس'],a:0,w:'الزئبق عنصر سائل لونه فضي.'},
+    {q:'أي العناصر التالية غاز؟',o:['الأكسجين','المغنيسيوم','الحديد','النحاس'],a:0,w:'الأكسجين والهيدروجين والكلور عناصر غازية.'},
+    {q:'ما رمز عنصر الهيدروجين؟',o:['H','He','Hg','Na'],a:0,sym:true,w:'رمز الهيدروجين H، ورمز الهيليوم He.'},
+    {q:'ما رمز الكالسيوم؟',o:['Ca','C','CA','K'],a:0,sym:true,w:'رمز الكالسيوم Ca، أما C فهو رمز الكربون.'},
+    {q:'كيف نكتب رمز عنصر مكوّن من حرفين؟',o:['الأول كبير والثاني صغير','الحرفان كبيران','الحرفان صغيران','الأول صغير والثاني كبير'],a:0,w:'الحرف الأول كبير والحرف الآخر صغير.'},
+    {q:'رمز الحديد Fe مأخوذ من اسمه:',o:['اللاتيني Ferrum','الإنجليزي Iron','العربي الحديد','الفرنسي Fer'],a:0,w:'الحديد بالاسم اللاتيني Ferrum، ورمزه Fe.'},
+    {q:'أي عنصر صلب لونه فضي ويدخل في صناعة الشبابيك والمطابخ؟',o:['الألمنيوم','الكلور','الزئبق','الهيليوم'],a:0,w:'الألمنيوم عنصر صلب فضي يوصل الكهرباء.'},
+    {q:'أي عنصر غاز سام لونه أصفر مخضر؟',o:['الكلور','الهيليوم','الأكسجين','الهيدروجين'],a:0,w:'الكلور غاز سام لونه أصفر مخضر.'}
+  ];
+  var box=$('#quizBox'),qi=0,score=0;
+  function start(){qi=0;score=0;render();}
+  function render(){
+    box.innerHTML='';
+    if(qi>=Q.length){result();return;}
+    var q=Q[qi],answered=false;
+    var opts=el('div',{class:'opts'}),fb=el('div',{class:'fb',role:'status','aria-live':'polite'});
+    var nxt=el('button',{type:'button',class:'btn',hidden:true},qi===Q.length-1?'عرض النتيجة':'السؤال التالي');
+    nxt.addEventListener('click',function(){qi++;render();});
+    shuffle(q.o.map(function(t,i){return {t:t,i:i}})).forEach(function(x){
+      var b=el('button',{type:'button',class:'opt'+(q.sym?' sym':'')},x.t);
+      b.addEventListener('click',function(){
+        if(answered)return;answered=true;
+        $$('.opt',opts).forEach(function(o){o.disabled=true});
+        if(x.i===q.a){b.classList.add('good');score++;award('quiz-'+qi);setFb(fb,'good','صحيح! '+q.w);}
+        else{b.classList.add('bad');
+          var right=$$('.opt',opts).filter(function(o){return o.textContent===q.o[q.a]})[0];
+          if(right)right.classList.add('good');
+          setFb(fb,'bad','الإجابة الصحيحة: '+q.o[q.a]+'. '+q.w);}
+        nxt.hidden=false;nxt.focus();
+      });
+      opts.append(b);
+    });
+    var bar=el('div',{class:'bar'},el('i',{style:'width:'+(qi/Q.length*100)+'%'}));
+    box.append(el('div',{class:'row',style:'justify-content:space-between;margin-bottom:8px'},el('span',{class:'badge'},'السؤال '+(qi+1)+' من '+Q.length),el('span',{class:'badge'},'النتيجة: '+score)),
+      bar,el('p',{class:'qtext',style:'margin-block:14px'},q.q),opts,fb,el('div',{class:'row',style:'margin-top:10px'},nxt));
+  }
+  function result(){
+    var msg=score>=11?'ممتاز! أنت مستكشف عناصر حقيقي.':score>=8?'جيد جداً! راجع الأسئلة التي أخطأت فيها.':score>=5?'محاولة جيدة. ارجع إلى الشرح والتجارب وحاول مرة أخرى.':'لا بأس. ابدأ من الشرح ثم جرّب التجارب.';
+    box.append(el('div',{class:'result'},
+      el('h3',null,'انتهى الاختبار'),
+      el('div',{class:'score'},score+' / '+Q.length),
+      el('p',{style:'font-weight:800'},msg),
+      el('p',null,'مجموع نجومك في اللعبة: '+earned.size+' من '+TOTAL),
+      el('div',{class:'row',style:'justify-content:center'},
+        (function(){var b=el('button',{type:'button',class:'btn'},'أعد الاختبار');b.addEventListener('click',start);return b;})(),
+        el('a',{class:'btn ghost',href:'#learn'},'راجع الشرح'))));
+  }
+  start();
+})();
+
+})();
+</script>
+
+</body></html>

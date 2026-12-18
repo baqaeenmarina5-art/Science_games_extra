@@ -1,0 +1,725 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مغامرة الطاقة الميكانيكية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Lalezar&display=swap">
+<style>
+/* Layout: graph-paper lab notebook. One column of stations; colour coding follows the textbook bars (PE blue, KE green, ME red). */
+:root{
+  --bg:#F4F7FC; --grid:rgba(36,71,214,.09); --card:#FFFFFF; --soft:#E8EEFA; --line:#CFD8EC;
+  --ink:#13203D; --ink2:#4B5A7A;
+  --pe:#2F6BFF; --ke:#139E5F; --me:#E5484D; --ep:#8A5CF5; --gold:#F2A413; --gold-ink:#7A4B00;
+  --brand:#1B3FA6; --on-brand:#FFFFFF; --btn-shadow:#0E2672; --note:#FFF4C2; --ok:#139E5F; --bad:#D6343A;
+  --f-display:'Lalezar','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1630; --grid:rgba(120,160,255,.10); --card:#16214A; --soft:#1F2D62; --line:#32437F;
+    --ink:#EAF0FF; --ink2:#A9B7DB;
+    --pe:#6C97FF; --ke:#3DD392; --me:#FF7B82; --ep:#B08DFF; --gold:#FFC857; --gold-ink:#FFE3A3;
+    --brand:#7FA2FF; --on-brand:#0B1230; --btn-shadow:#3453A8; --note:#3A3410; --ok:#3DD392; --bad:#FF7B82;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1630; --grid:rgba(120,160,255,.10); --card:#16214A; --soft:#1F2D62; --line:#32437F;
+  --ink:#EAF0FF; --ink2:#A9B7DB;
+  --pe:#6C97FF; --ke:#3DD392; --me:#FF7B82; --ep:#B08DFF; --gold:#FFC857; --gold-ink:#FFE3A3;
+  --brand:#7FA2FF; --on-brand:#0B1230; --btn-shadow:#3453A8; --note:#3A3410; --ok:#3DD392; --bad:#FF7B82;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;
+  color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.75;
+}
+#root{padding-block:14px 44px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:18px}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6vw,3.3rem)}
+h2{font-size:1.7rem}
+h3{font-size:1.35rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+bdi{unicode-bidi:isolate}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-block:4px}
+.brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font-family:var(--f-display);font-size:1.3rem;color:var(--brand)}
+.credit{color:var(--ink2);font-size:.9rem}
+.pts{display:inline-flex;align-items:center;gap:6px;background:var(--note);border:1.5px solid var(--gold);color:var(--ink);padding:3px 12px;border-radius:99px;font-weight:700;font-size:.95rem}
+.ico{width:1.1em;height:1.1em;flex:none}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:20px;min-width:0}
+.eyebrow{font-size:.85rem;font-weight:600;letter-spacing:.04em;color:var(--ink2)}
+.lead{font-size:1.08rem;color:var(--ink2);max-width:56ch}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--brand);background:var(--card);color:var(--brand);font-weight:700;padding:8px 20px;border-radius:8px;transition:transform .08s}
+.btn.primary{background:var(--brand);color:var(--on-brand);box-shadow:0 4px 0 var(--btn-shadow)}
+.btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--btn-shadow)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:5px 14px;font-size:.95rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center}
+.hero h1{margin:6px 0 10px;color:var(--ink)}
+.hero-art svg{width:100%;height:auto;display:block}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lg{display:flex;gap:10px;align-items:flex-start}
+.sw{width:18px;height:18px;border-radius:3px;margin-top:6px;flex:none}
+.lg b{display:block;line-height:1.4}
+.lg span{font-size:.92rem;color:var(--ink2);line-height:1.5}
+.sw.pe,.m-fill.pe{background:var(--pe)} .sw.ke,.m-fill.ke{background:var(--ke)} .sw.me,.m-fill.me{background:var(--me)} .sw.ep,.m-fill.ep{background:var(--ep)}
+
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:12px}
+.stn{display:flex;flex-direction:column;gap:8px;text-align:start;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:16px;min-width:0;transition:border-color .15s,transform .15s}
+.stn:hover{border-color:var(--brand);transform:translateY(-2px)}
+.stn .num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-size:1.3rem;background:var(--brand);color:var(--on-brand)}
+.stn.done .num{background:var(--ok);color:#fff}
+.stn h3{font-size:1.2rem}
+.stn small{color:var(--ink2);line-height:1.5}
+.stn-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stars{display:inline-flex;gap:2px}
+.stars svg{width:20px;height:20px}
+.st-on{fill:var(--gold);stroke:var(--gold-ink);stroke-width:1}
+.st-off{fill:none;stroke:var(--line);stroke-width:1.6}
+.tag{font-size:.8rem;font-weight:600;padding:1px 10px;border-radius:99px;background:var(--soft);color:var(--ink2)}
+.stn.done .tag{background:var(--ok);color:#fff}
+
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.st-head{display:flex;gap:16px;align-items:center}
+.st-head .num{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font-family:var(--f-display);font-size:2rem}
+.st-head h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.sec-t{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sec-t .tg{font-size:.8rem;font-weight:700;letter-spacing:.06em;color:var(--brand);border:1.5px solid var(--brand);border-radius:4px;padding:0 8px}
+.step-body{min-height:150px;display:flex;flex-direction:column;gap:12px}
+.step-body p{max-width:62ch}
+.note{background:var(--note);border:1.5px dashed var(--gold);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.term{display:inline-flex;gap:8px;align-items:baseline;font-weight:700}
+.term i{font-style:normal;font-weight:500;color:var(--ink2);font-size:.9rem;direction:ltr}
+.eq{font-family:var(--f-display);font-size:1.7rem;direction:ltr;text-align:center;background:var(--soft);border-radius:8px;padding:6px 14px;color:var(--ink)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700}
+.chip{padding:2px 12px;border-radius:6px;color:#fff;font-size:.95rem}
+.chip.pe{background:var(--pe)} .chip.ke{background:var(--ke)} .chip.ep{background:var(--ep)} .chip.me{background:var(--me)}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+.dots{display:flex;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0}
+.dot.on{background:var(--brand);transform:scale(1.2)}
+
+.hint{color:var(--ink2);font-size:.95rem;margin-bottom:12px}
+.svg{width:100%;height:auto;display:block;background:var(--card);border:1.5px solid var(--line);border-radius:8px}
+.sv-ink{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sv-ol{stroke:var(--ink);stroke-width:2.5}
+.sv-text{fill:var(--ink2);font:600 13px var(--f-body)}
+.t-me{fill:var(--me);font:700 15px var(--f-body)}
+.t-ink{fill:var(--ink);font:700 14px var(--f-body)}
+.sv-ground{fill:var(--soft)}
+.sv-tick{stroke:var(--ink2);stroke-width:2}
+.sv-dash{stroke:var(--ink2);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.f-pe{fill:var(--pe)} .f-ke{fill:var(--ke)} .f-me{fill:var(--me)} .f-ep{fill:var(--ep)} .f-gold{fill:var(--gold)} .f-ink{fill:var(--ink)} .f-card{fill:var(--card)} .f-soft{fill:var(--soft)}
+.s-pe{stroke:var(--pe)} .s-ke{stroke:var(--ke)} .s-me{stroke:var(--me)} .s-ep{stroke:var(--ep)}
+.mat{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.spr{fill:none;stroke:var(--ep);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+
+.ctls{display:grid;gap:10px;margin-top:14px}
+.ctl{display:grid;grid-template-columns:130px 1fr 74px;align-items:center;gap:12px}
+.ctl input[type=range]{width:100%;accent-color:var(--brand);height:28px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:end}
+@media(max-width:520px){.ctl{grid-template-columns:1fr 64px}.ctl>span{grid-column:1/-1}}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.formula{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between;background:var(--soft);border-radius:8px;padding:10px 16px}
+.formula .big{font-family:var(--f-display);font-size:1.9rem;direction:ltr}
+.formula .msg{color:var(--ink2);font-size:.98rem;flex:1 1 220px}
+.meters{display:grid;gap:10px;margin-top:14px}
+.meter{display:grid;grid-template-columns:minmax(100px,160px) 1fr 84px;align-items:center;gap:10px}
+.m-label{font-weight:600;line-height:1.4}
+.m-track{height:22px;background:var(--soft);border:1.5px solid var(--line);border-radius:4px;overflow:hidden}
+.m-fill{height:100%;width:0}
+.m-val{font-weight:700;font-variant-numeric:tabular-nums;direction:ltr;text-align:end;font-size:.95rem}
+@media(max-width:520px){.meter{grid-template-columns:1fr 78px}.m-label{grid-column:1/-1}}
+.phase{margin-top:12px;font-weight:700;color:var(--brand);min-height:1.7em}
+
+.tbl{width:100%;border-collapse:collapse;margin-top:10px}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:6px 10px;text-align:center}
+.tbl th{background:var(--soft);font-weight:600}
+.tbl input{width:84px;font:inherit;text-align:center;padding:4px;border:1.5px solid var(--brand);border-radius:6px;background:var(--card);color:var(--ink);direction:ltr}
+.tbl-wrap{overflow-x:auto}
+.cell-ok{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.cell-bad{background:color-mix(in srgb,var(--bad) 22%,transparent)}
+
+.q-text{font-weight:600;font-size:1.08rem;margin-bottom:12px}
+.q-block+.q-block{margin-top:22px;padding-top:20px;border-top:1.5px dashed var(--line)}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px 16px;font-weight:500;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card))}
+.opt:disabled{cursor:default}
+.numrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.numrow input{font:inherit;width:140px;padding:8px 12px;border:2px solid var(--brand);border-radius:8px;background:var(--card);color:var(--ink);direction:ltr;text-align:center}
+.fb{margin-top:12px;font-weight:500;min-height:1.5em}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)}
+.fb span{color:var(--ink)}
+.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:color-mix(in srgb,var(--ok) 16%,var(--card));border:1.5px solid var(--ok);border-radius:10px;padding:14px 18px}
+.st-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;flex:1 1 160px}
+.bar>i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.result{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.result .score{font-family:var(--f-display);font-size:3.4rem;line-height:1.1;direction:ltr}
+.result .stars svg{width:44px;height:44px}
+.review{display:grid;gap:12px;text-align:start;width:100%}
+.rv{border:1.5px solid var(--line);border-radius:8px;padding:12px 16px}
+.rv b{display:block;margin-bottom:4px}
+.foot{text-align:center;color:var(--ink2);font-size:.9rem;padding-top:8px}
+#toast{position:fixed;left:50%;bottom:0;transform:translate(-50%,40px);opacity:0;background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:99px;font-weight:700;margin-bottom:max(16px,env(safe-area-inset-bottom,0px));transition:all .25s;pointer-events:none;z-index:20}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion: reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+
+<div id="root" dir="rtl" lang="ar">
+  <div class="wrap">
+    <header class="top">
+      <button class="brand" id="homeBtn" type="button">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+        مغامرة الطاقة الميكانيكية
+      </button>
+      <span class="credit">إعداد المعلمة مارينا البقاعين</span>
+      <span class="pts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--gold)" stroke="var(--gold-ink)" stroke-width="1" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><b id="pts">0</b> نقطة طاقة</span>
+    </header>
+    <main id="app"></main>
+    <footer class="foot">إعداد المعلمة مارينا البقاعين · العلوم للصف السادس · الدرس الأول: الطاقة الميكانيكية</footer>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const app=$('#app');
+const L=s=>'<bdi dir="ltr">'+s+'</bdi>';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace('٫','.').replace(',','.').trim();
+
+/* ---------- state ---------- */
+const KEY='mech-energy-adventure-v1';
+let S={pts:0,explored:{},ft:{},tdone:{},done:{},best:0,table:false};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const starsOf=id=>Math.min(3,(S.explored[id]?1:0)+(S.ft[id]||0));
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1700)}
+function paintPts(){$('#pts').textContent=S.pts}
+function addPts(n,msg){S.pts+=n;save();paintPts();toast(msg||('+'+n+' نقطة طاقة'))}
+const starSvg=on=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path class="'+(on?'st-on':'st-off')+'" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>';
+const starsHtml=n=>'<span class="stars" role="img" aria-label="'+n+' من 3 نجوم">'+[0,1,2].map(i=>starSvg(i<n)).join('')+'</span>';
+
+/* ---------- cleanup + animation helpers ---------- */
+let cleanups=[];
+const onLeave=f=>cleanups.push(f);
+const runCleanups=()=>{cleanups.forEach(f=>{try{f()}catch(e){}});cleanups=[]};
+function loop(fn){
+  let id=0,last=performance.now(),alive=true;
+  const tick=now=>{if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(fn(dt)===false){alive=false;return}id=requestAnimationFrame(tick)};
+  id=requestAnimationFrame(tick);
+  const stop=()=>{alive=false;cancelAnimationFrame(id)};
+  onLeave(stop);return stop;
+}
+function anim(dur,step,done){
+  const t0=performance.now();let id,alive=true;
+  const tick=now=>{if(!alive)return;const t=Math.min(dur,now-t0);step(t);if(t<dur)id=requestAnimationFrame(tick);else{alive=false;done&&done()}};
+  id=requestAnimationFrame(tick);
+  const stop=()=>{alive=false;cancelAnimationFrame(id)};
+  onLeave(stop);return stop;
+}
+
+/* ---------- shared widgets ---------- */
+function meters(host,defs){
+  host.innerHTML=defs.map(d=>'<div class="meter"><span class="m-label">'+d.label+'</span><div class="m-track"><div class="m-fill '+d.cls+'" data-k="'+d.k+'"></div></div><span class="m-val" data-v="'+d.k+'"></span></div>').join('');
+  return vals=>{defs.forEach(d=>{
+    const v=vals[d.k];
+    host.querySelector('[data-k="'+d.k+'"]').style.width=clamp(d.pct?d.pct(v):v/d.max*100,0,100)+'%';
+    host.querySelector('[data-v="'+d.k+'"]').textContent=d.fmt?d.fmt(v):Math.round(v)+' J';
+  })};
+}
+const level=p=>p<.08?'تكاد تنعدم':p<.3?'قليلة':p<.6?'متوسطة':p<.85?'كبيرة':'كبيرة جداً';
+const slider=(id,label,min,max,step,val,unit)=>'<label class="ctl" for="'+id+'"><span>'+label+'</span><input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"><output id="'+id+'-o">'+val+' '+unit+'</output></label>';
+function springPath(x1,x2,y,coils,amp){
+  const lead=16,a=x1+lead,b=x2-lead,n=coils*2;let d='M'+x1+','+y+' L'+a+','+y;
+  for(let i=1;i<=n;i++){const x=a+(b-a)*(i-.5)/n;d+=' L'+x.toFixed(1)+','+(y+(i%2?-amp:amp))}
+  return d+' L'+b+','+y+' L'+x2+','+y;
+}
+function vSpring(x,y1,y2,coils,amp){
+  const lead=5,a=y1+lead,b=y2-lead,n=coils*2;let d='M'+x+','+y1+' L'+x+','+a;
+  for(let i=1;i<=n;i++){const y=a+(b-a)*(i-.5)/n;d+=' L'+(x+(i%2?-amp:amp))+','+y.toFixed(1)}
+  return d+' L'+x+','+b+' L'+x+','+y2;
+}
+
+/* ---------- coaster geometry (station 6 + home art) ---------- */
+const CP=[[0,1],[.14,.7],[.3,.14],[.42,.02],[.55,.3],[.68,.58],[.78,.5],[.9,.25],[1,.15]];
+function cr(p0,p1,p2,p3,t){const t2=t*t,t3=t2*t;return [0,1].map(k=>.5*((2*p1[k])+(-p0[k]+p2[k])*t+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*t2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*t3))}
+function pointAt(f){const n=CP.length-1,u=clamp(f,0,1)*n,i=Math.min(n-1,Math.floor(u)),t=u-i;return cr(CP[Math.max(0,i-1)],CP[i],CP[i+1],CP[Math.min(n,i+2)],t)}
+function coasterD(X0,W,Y0,H){let d='';for(let i=0;i<=120;i++){const p=pointAt(i/120);d+=(i?' L':'M')+(X0+p[0]*W).toFixed(1)+','+(Y0-clamp(p[1],0,1.05)*H).toFixed(1)}return d}
+
+/* ---------- LABS ---------- */
+function lab1(host,explored){
+  const X0=110,SC=38,FR=X0+80;let ticks='';
+  for(let i=0;i<=10;i++){const x=FR+i*SC;ticks+='<line class="sv-tick" x1="'+x+'" y1="190" x2="'+x+'" y2="'+(i%5?198:206)+'"/><text class="sv-text" x="'+x+'" y="224" text-anchor="middle">'+i+'</text>'}
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 250" role="img" aria-label="طفل يدفع سيارة ألعاب على مسار مقسم بالأمتار">'+
+   '<rect class="sv-ground" x="0" y="190" width="600" height="60"/><line class="sv-ink" x1="0" y1="190" x2="600" y2="190"/>'+ticks+
+   '<text class="sv-text" x="14" y="242">المسافة بالمتر (m)</text>'+
+   '<g id="l1-flag"><line class="sv-dash" x1="0" y1="110" x2="0" y2="190"/><path class="f-gold sv-ol" d="M0,110 L22,118 L0,126z"/><text id="l1-flagT" class="t-ink" x="26" y="102"></text></g>'+
+   '<g id="l1-kart" style="transform:translateX(0px)">'+
+    '<circle class="f-gold sv-ol" cx="'+(X0-40)+'" cy="108" r="11"/>'+
+    '<path class="sv-ink" d="M'+(X0-40)+',120 L'+(X0-40)+',158 M'+(X0-40)+',158 L'+(X0-54)+',188 M'+(X0-40)+',158 L'+(X0-26)+',188 M'+(X0-40)+',132 L'+(X0-2)+',150"/>'+
+    '<rect class="f-card s-me" x="'+X0+'" y="140" width="80" height="34" rx="10" stroke-width="3.5"/>'+
+    '<circle class="f-gold sv-ol" cx="'+(X0+40)+'" cy="122" r="10"/><rect class="f-pe" x="'+(X0+31)+'" y="130" width="18" height="12" rx="4"/>'+
+    '<circle class="f-ink" cx="'+(X0+16)+'" cy="176" r="13"/><circle class="f-ink" cx="'+(X0+64)+'" cy="176" r="13"/>'+
+    '<circle class="f-card" cx="'+(X0+16)+'" cy="176" r="5"/><circle class="f-card" cx="'+(X0+64)+'" cy="176" r="5"/>'+
+    '<line id="l1-arr" class="sv-ink s-me" x1="'+X0+'" y1="96" x2="'+(X0+45)+'" y2="96" stroke-width="5"/>'+
+    '<path id="l1-head" class="f-me" d=""/>'+
+    '<text id="l1-arrT" class="t-me" x="'+X0+'" y="82"></text>'+
+   '</g></svg>'+
+   '<div class="ctls">'+slider('l1-F','القوة F',1,10,1,5,'N')+slider('l1-S','المسافة S',0,10,1,2,'m')+'</div>'+
+   '<div class="btnrow"><button class="btn primary" id="l1-go" type="button">ادفع السيارة</button></div>'+
+   '<div class="formula" aria-live="polite"><span class="big" id="l1-eq"></span><span class="msg" id="l1-msg"></span></div>';
+  const F=$('#l1-F',host),Sd=$('#l1-S',host),kart=$('#l1-kart',host);
+  function upd(){
+    const f=+F.value,s=+Sd.value,len=f*9;
+    $('#l1-F-o',host).textContent=f+' N';$('#l1-S-o',host).textContent=s+' m';
+    $('#l1-arr',host).setAttribute('x2',X0+len);
+    $('#l1-head',host).setAttribute('d','M'+(X0+len+13)+',96 L'+(X0+len)+',88 L'+(X0+len)+',104z');
+    $('#l1-arrT',host).textContent='F = '+f+' N';
+    const fl=$('#l1-flag',host);fl.setAttribute('transform','translate('+(FR+s*SC)+',0)');
+    const ft=$('#l1-flagT',host);ft.textContent='S = '+s+' m';
+    if(s>=6){ft.setAttribute('text-anchor','end');ft.setAttribute('x','-6')}else{ft.setAttribute('text-anchor','start');ft.setAttribute('x','26')}
+    $('#l1-eq',host).textContent='W = '+f+' × '+s+' = '+(f*s)+' J';
+    $('#l1-msg',host).textContent=s===0?'القوة لم تحرّك الجسم أي مسافة، لذلك لا يوجد شغل.':'الشغل المبذول ينقل طاقة إلى السيارة. كلما زادت القوة أو المسافة زاد الشغل.';
+  }
+  F.addEventListener('input',upd);Sd.addEventListener('input',upd);upd();
+  $('#l1-go',host).addEventListener('click',()=>{
+    explored();const s=+Sd.value;
+    kart.style.transition='none';kart.style.transform='translateX(0px)';void kart.getBoundingClientRect();
+    kart.style.transition='transform '+(0.5+s*0.12)+'s ease-in-out';kart.style.transform='translateX('+(s*SC)+'px)';
+  });
+}
+
+function lab2(host,explored){
+  const GY=290,SC=20;let ruler='',braces='';
+  for(let i=0;i<=9;i++){const y=GY-i*SC;ruler+='<line class="sv-tick" x1="428" y1="'+y+'" x2="438" y2="'+y+'"/><text class="sv-text" x="446" y="'+(y+4)+'">'+i+'</text>'}
+  for(let y=62;y<GY-10;y+=28){braces+='<path class="sv-ink" stroke-width="2" d="M72,'+y+' L84,'+(y+28)+' M84,'+y+' L72,'+(y+28)+'"/>'}
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 320" role="img" aria-label="رافعة تحمل دلواً على ارتفاع قابل للتغيير">'+
+   '<rect class="sv-ground" x="0" y="290" width="600" height="30"/><line class="sv-ink" x1="0" y1="290" x2="600" y2="290"/>'+
+   '<rect class="f-soft sv-ol" x="70" y="40" width="16" height="250"/>'+braces+'<rect class="f-gold sv-ol" x="56" y="278" width="44" height="12"/>'+
+   '<rect class="f-gold sv-ol" x="70" y="34" width="270" height="12"/>'+
+   '<line id="l2-cable" class="sv-ink" x1="300" y1="46" x2="300" y2="100" stroke-width="2.5"/>'+
+   '<polygon id="l2-bucket" class="f-pe sv-ol" points=""/><text id="l2-mass" class="t-ink" style="fill:#fff" text-anchor="middle" x="300" y="0"></text>'+
+   '<line id="l2-guide" class="sv-dash" x1="300" y1="0" x2="428" y2="0"/>'+
+   '<line class="sv-ink" x1="428" y1="110" x2="428" y2="290"/>'+ruler+
+   '<text class="sv-text" x="446" y="100">الارتفاع (m)</text></svg>'+
+   '<div class="ctls">'+slider('l2-m','كتلة الدلو',1,10,1,4,'kg')+slider('l2-h','الارتفاع عن الأرض',1,9,1,5,'m')+'</div>'+
+   '<div class="btnrow"><button class="btn primary" id="l2-drop" type="button">اترك الدلو يسقط</button></div>'+
+   '<div class="meters" id="l2-meters"></div>'+
+   '<div class="phase" id="l2-phase" aria-live="polite"></div>';
+  const M=$('#l2-m',host),H=$('#l2-h',host),drop=$('#l2-drop',host);let busy=false;
+  const upd=meters($('#l2-meters',host),[
+    {k:'pe',label:'طاقة الوضع (جاذبية)',cls:'pe',max:90,fmt:v=>Math.round(v)+' وحدة'},
+    {k:'ke',label:'الطاقة الحركية',cls:'ke',max:90,fmt:v=>Math.round(v)+' وحدة'}]);
+  function draw(m,hh){
+    const w=34+m*5,bot=GY-hh*SC,top=bot-42;
+    $('#l2-bucket',host).setAttribute('points',(300-w/2)+','+top+' '+(300+w/2)+','+top+' '+(300+w*.36)+','+bot+' '+(300-w*.36)+','+bot);
+    $('#l2-cable',host).setAttribute('y2',top);
+    const mt=$('#l2-mass',host);mt.setAttribute('y',top+27);mt.textContent=m+' kg';
+    const g=$('#l2-guide',host);g.setAttribute('y1',bot);g.setAttribute('y2',bot);
+  }
+  function rest(){
+    const m=+M.value,h=+H.value;
+    $('#l2-m-o',host).textContent=m+' kg';$('#l2-h-o',host).textContent=h+' m';
+    draw(m,h);upd({pe:m*h,ke:0});
+    $('#l2-phase',host).textContent='طاقة الوضع المخزنة: '+level(m*h/90);
+  }
+  M.addEventListener('input',()=>{if(!busy)rest()});H.addEventListener('input',()=>{if(!busy)rest()});rest();
+  drop.addEventListener('click',()=>{
+    if(busy)return;explored();busy=true;drop.disabled=true;M.disabled=H.disabled=true;
+    const m=+M.value,h=+H.value,T=300*Math.sqrt(h)+300;
+    $('#l2-phase',host).textContent='الدلو يسقط: طاقة الوضع تتحول إلى طاقة حركية';
+    anim(T,t=>{const s=t/T;draw(m,h*(1-s*s));upd({pe:m*h*(1-s*s),ke:m*h*s*s})},()=>{
+      setTimeout(()=>{busy=false;drop.disabled=false;M.disabled=H.disabled=false;rest()},900);
+    });
+  });
+}
+
+function lab3(host,explored){
+  const WX=100,Y=130,NAT=200,PX=20;
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 260" role="img" aria-label="نابض مثبت بجدار يمكن شده أو ضغطه">'+
+   '<rect class="f-soft sv-ol" x="'+(WX-14)+'" y="60" width="14" height="140"/>'+
+   '<path class="sv-ink" stroke-width="2" d="M'+(WX-14)+',80 l-12,12 M'+(WX-14)+',105 l-12,12 M'+(WX-14)+',130 l-12,12 M'+(WX-14)+',155 l-12,12 M'+(WX-14)+',180 l-12,12"/>'+
+   '<line class="sv-dash" x1="'+(WX+NAT)+'" y1="60" x2="'+(WX+NAT)+'" y2="215"/><text class="sv-text" x="'+(WX+NAT)+'" y="236" text-anchor="middle">الطول الطبيعي</text>'+
+   '<path id="l3-spring" class="spr" d=""/>'+
+   '<rect id="l3-block" class="f-pe sv-ol" x="0" y="98" width="46" height="64" rx="6"/>'+
+   '<line id="l3-arr" class="sv-ink s-me" stroke-width="5" x1="0" y1="130" x2="0" y2="130"/><path id="l3-head" class="f-me" d=""/>'+
+   '<text id="l3-lab" class="t-me" text-anchor="middle" x="300" y="40"></text></svg>'+
+   '<div class="ctls"><label class="ctl" for="l3-x"><span>شد أو ضغط</span><input id="l3-x" type="range" min="-5" max="5" step="0.5" value="3"><output id="l3-x-o" dir="ltr">3</output></label></div>'+
+   '<div class="btnrow"><button class="btn primary" id="l3-go" type="button">أطلق النابض</button></div>'+
+   '<div class="meters" id="l3-meters"></div><div class="phase" id="l3-phase" aria-live="polite"></div>';
+  const X=$('#l3-x',host),go=$('#l3-go',host);let busy=false;
+  const upd=meters($('#l3-meters',host),[
+    {k:'ep',label:'طاقة الوضع المرونية',cls:'ep',max:25,fmt:v=>Math.round(v*4)/4+' وحدة'},
+    {k:'ke',label:'الطاقة الحركية',cls:'ke',max:25,fmt:v=>Math.round(v*4)/4+' وحدة'}]);
+  function draw(x,showArrow){
+    const L2=NAT+x*PX,end=WX+L2;
+    $('#l3-spring',host).setAttribute('d',springPath(WX,end,Y,12,20));
+    $('#l3-block',host).setAttribute('x',end);
+    const arr=$('#l3-arr',host),hd=$('#l3-head',host),lab=$('#l3-lab',host);
+    if(showArrow&&x>0){const a=end+46,b=a+x*14;arr.setAttribute('x1',a);arr.setAttribute('x2',b);hd.setAttribute('d','M'+(b+13)+','+Y+' L'+b+','+(Y-8)+' L'+b+','+(Y+8)+'z');lab.textContent='شدّ'}
+    else if(showArrow&&x<0){const a=end+46-x*14,b=end+46;arr.setAttribute('x1',a);arr.setAttribute('x2',b+2);hd.setAttribute('d','M'+(b-11)+','+Y+' L'+(b+2)+','+(Y-8)+' L'+(b+2)+','+(Y+8)+'z');lab.textContent='ضغط'}
+    else{arr.setAttribute('x1',0);arr.setAttribute('x2',0);hd.setAttribute('d','');lab.textContent=showArrow?'':'النابض يتحرك'}
+  }
+  function rest(){
+    const x=+X.value;$('#l3-x-o',host).textContent=x;
+    draw(x,true);upd({ep:x*x,ke:0});
+    $('#l3-phase',host).textContent=x===0?'النابض في طوله الطبيعي، لا طاقة مخزنة فيه.':(x>0?'النابض مشدود: ':'النابض مضغوط: ')+'الطاقة المخزنة '+level(x*x/25);
+  }
+  X.addEventListener('input',()=>{if(!busy){rest();explored()}});rest();
+  go.addEventListener('click',()=>{
+    const x0=+X.value;if(busy||x0===0){if(x0===0)toast('اشدد النابض أو اضغطه أولاً');return}
+    explored();busy=true;go.disabled=true;X.disabled=true;
+    $('#l3-phase',host).textContent='تتحرر الطاقة المخزنة وتتحول إلى طاقة حركية، ثم تعود وتخزّن من جديد';
+    const T=3750,w=2*Math.PI/1250;
+    anim(T,t=>{const x=x0*Math.cos(w*t);draw(x,false);upd({ep:x*x,ke:x0*x0-x*x})},()=>{busy=false;go.disabled=false;X.disabled=false;rest()});
+  });
+}
+
+function lab4(host,explored){
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 230" role="img" aria-label="مركبة تتحرك على طريق بكتلة وسرعة قابلتين للتغيير">'+
+   '<rect class="sv-ground" x="0" y="170" width="600" height="60"/><line class="sv-ink" x1="0" y1="170" x2="600" y2="170"/>'+
+   '<line id="l4-dash" x1="0" y1="205" x2="600" y2="205" stroke="var(--ink2)" stroke-width="4" stroke-dasharray="36 28"/>'+
+   '<g id="l4-car" transform="translate(300,168)"></g></svg>'+
+   '<div class="ctls">'+slider('l4-m','كتلة المركبة',1,5,1,2,'×')+slider('l4-v','السرعة',1,10,1,4,'')+'</div>'+
+   '<div class="btnrow"><button class="btn" id="l4-tg" type="button">إيقاف الحركة</button></div>'+
+   '<div class="meters" id="l4-meters"></div><div class="phase" id="l4-phase" aria-live="polite"></div>';
+  const M=$('#l4-m',host),V=$('#l4-v',host),car=$('#l4-car',host),dash=$('#l4-dash',host),tg=$('#l4-tg',host);
+  let off=0,run=true;
+  const upd=meters($('#l4-meters',host),[{k:'ke',label:'الطاقة الحركية (مقياس نسبي)',cls:'ke',pct:v=>Math.sqrt(v/500)*100,fmt:v=>level(v/500)}]);
+  function draw(){
+    const m=+M.value,v=+V.value,w=60+m*18,bh=24+m*7,ch=14+m*3,wr=11+m*2,len=v*9;
+    let lines='';[.72,.45,.18].forEach((k,i)=>{lines+='<line class="sv-ink s-ke" stroke-width="3" x1="'+(-w/2-8)+'" y1="'+(-bh*k-wr*.2)+'" x2="'+(-w/2-8-len*(1-i*.15))+'" y2="'+(-bh*k-wr*.2)+'"/>'});
+    car.innerHTML=lines+
+     '<rect class="f-card s-ke" stroke-width="3.5" x="'+(-w*.2)+'" y="'+(-bh-ch)+'" width="'+(w*.5)+'" height="'+(ch+4)+'" rx="6"/>'+
+     '<rect class="f-ke sv-ol" x="'+(-w/2)+'" y="'+(-bh)+'" width="'+w+'" height="'+bh+'" rx="8"/>'+
+     '<text class="t-ink" style="fill:#fff" text-anchor="middle" x="0" y="'+(-bh/2+5)+'">×'+m+'</text>'+
+     '<circle class="f-ink" cx="'+(-w*.3)+'" cy="0" r="'+wr+'"/><circle class="f-ink" cx="'+(w*.3)+'" cy="0" r="'+wr+'"/>'+
+     '<circle class="f-card" cx="'+(-w*.3)+'" cy="0" r="'+(wr*.4)+'"/><circle class="f-card" cx="'+(w*.3)+'" cy="0" r="'+(wr*.4)+'"/>';
+    $('#l4-m-o',host).textContent='×'+m;$('#l4-v-o',host).textContent=v;
+    const ke=m*v*v;upd({ke:ke});$('#l4-phase',host).textContent='الطاقة الحركية: '+level(ke/500);
+  }
+  [M,V].forEach(e=>e.addEventListener('input',()=>{draw();explored()}));draw();
+  loop(dt=>{if(run){off+=(+V.value)*34*dt;dash.setAttribute('stroke-dashoffset',off.toFixed(1))}});
+  tg.addEventListener('click',()=>{run=!run;tg.textContent=run?'إيقاف الحركة':'تشغيل الحركة';explored()});
+}
+
+function lab5(host,explored){
+  const MAT=250,H=190,D=40,R=20,T1=900,T2=250,T3=250,T4=900,TOT=T1+T2+T3+T4;
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 330" role="img" aria-label="كرة تسقط على ترامبولين وترتد عنه">'+
+   '<rect class="sv-ground" x="0" y="300" width="600" height="30"/><line class="sv-ink" x1="0" y1="300" x2="600" y2="300"/>'+
+   '<line class="sv-ink" x1="180" y1="282" x2="420" y2="282" stroke-width="5"/><line class="sv-ink" x1="190" y1="282" x2="172" y2="300"/><line class="sv-ink" x1="410" y1="282" x2="428" y2="300"/>'+
+   '<path id="l5-s1" class="spr" d=""/><path id="l5-s2" class="spr" d=""/><path id="l5-s3" class="spr" d=""/>'+
+   '<path id="l5-mat" class="mat" d=""/>'+
+   '<circle id="l5-ball" class="f-me sv-ol" cx="300" cy="0" r="'+R+'"/></svg>'+
+   '<div class="ctls"><label class="ctl" for="l5-t"><span>تحكم بالزمن</span><input id="l5-t" type="range" min="0" max="'+TOT+'" step="10" value="0"><output id="l5-t-o"></output></label></div>'+
+   '<div class="btnrow"><button class="btn primary" id="l5-go" type="button">أسقط الكرة</button></div>'+
+   '<div class="meters" id="l5-meters"></div><div class="phase" id="l5-phase" aria-live="polite"></div>';
+  const T=$('#l5-t',host),go=$('#l5-go',host);let playing=false;
+  const upd=meters($('#l5-meters',host),[
+    {k:'pe',label:'وضع (جاذبية)',cls:'pe',max:100},{k:'ep',label:'وضع (مرونية)',cls:'ep',max:100},
+    {k:'ke',label:'حركية',cls:'ke',max:100},{k:'me',label:'ميكانيكية',cls:'me',max:100}]);
+  function state(t){
+    if(t<T1){const s=t/T1;return{h:H*(1-s*s),d:0,pe:1-s*s,ke:s*s,ep:0,lab:'السقوط: طاقة الوضع تتحول إلى طاقة حركية'}}
+    if(t<T1+T2){const u=(t-T1)/T2,c=Math.cos(Math.PI*u/2)**2;return{h:0,d:D*Math.sin(Math.PI*u/2),pe:0,ke:c,ep:1-c,lab:'ضغط الترامبولين: الطاقة الحركية تتحول إلى طاقة وضع مرونية'}}
+    if(t<T1+T2+T3){const u=(t-T1-T2)/T3,c=Math.cos(Math.PI*u/2)**2;return{h:0,d:D*Math.cos(Math.PI*u/2),pe:0,ke:1-c,ep:c,lab:'الارتداد: طاقة الوضع المرونية تتحول إلى طاقة حركية'}}
+    const s=1-(t-T1-T2-T3)/T4;return{h:H*(1-s*s),d:0,pe:1-s*s,ke:s*s,ep:0,lab:'الصعود: الطاقة الحركية تتحول إلى طاقة وضع'}
+  }
+  function paint(t){
+    const st=state(t),d=st.d;
+    $('#l5-mat',host).setAttribute('d','M180,'+MAT+' Q300,'+(MAT+2*d)+' 420,'+MAT);
+    [[1,210],[2,300],[3,390]].forEach(p=>{const tt2=(p[1]-180)/240,y=MAT+4*d*tt2*(1-tt2);$('#l5-s'+p[0],host).setAttribute('d',vSpring(p[1],y+4,282,4,7))});
+    $('#l5-ball',host).setAttribute('cy',MAT+d-R-4-st.h);
+    upd({pe:st.pe*100,ep:st.ep*100,ke:st.ke*100,me:(st.pe+st.ep+st.ke)*100});
+    $('#l5-phase',host).textContent=st.lab;$('#l5-t-o',host).textContent=(t/1000).toFixed(1)+' s';T.value=t;
+  }
+  T.addEventListener('input',()=>{explored();paint(+T.value)});paint(0);
+  go.addEventListener('click',()=>{
+    if(playing)return;explored();playing=true;go.disabled=true;
+    anim(TOT,t=>paint(t),()=>{playing=false;go.disabled=false});
+  });
+}
+
+function lab6(host,explored){
+  const X0=30,W=540,Y0=270,HH=220;
+  host.innerHTML='<svg class="svg" viewBox="0 0 600 300" role="img" aria-label="مسار هابط وصاعد وعربة تتحرك عليه">'+
+   '<path class="f-soft" d="'+coasterD(X0,W,Y0,HH)+' L'+(X0+W)+',285 L'+X0+',285z"/>'+
+   '<path class="sv-ink" stroke-width="4" d="'+coasterD(X0,W,Y0,HH)+'"/>'+
+   '<line class="sv-dash" x1="20" y1="'+(Y0-HH)+'" x2="580" y2="'+(Y0-HH)+'"/><text class="sv-text" x="580" y="'+(Y0-HH-6)+'" text-anchor="end">أعلى ارتفاع: طاقة الوضع 400 J</text>'+
+   '<g id="l6-cart"><rect class="f-me sv-ol" x="-18" y="-24" width="36" height="18" rx="5"/><circle class="f-ink" cx="-9" cy="-4" r="5"/><circle class="f-ink" cx="9" cy="-4" r="5"/></g></svg>'+
+   '<div class="ctls"><label class="ctl" for="l6-p"><span>موقع العربة</span><input id="l6-p" type="range" min="0" max="1000" step="1" value="0"><output id="l6-p-o"></output></label></div>'+
+   '<div class="btnrow"><button class="btn primary" id="l6-go" type="button">أطلق العربة</button></div>'+
+   '<div class="meters" id="l6-meters"></div><div class="phase" id="l6-phase" aria-live="polite"></div>';
+  const P=$('#l6-p',host),go=$('#l6-go',host);let playing=false;
+  const upd=meters($('#l6-meters',host),[
+    {k:'pe',label:'طاقة الوضع PE',cls:'pe',max:400},{k:'ke',label:'الطاقة الحركية KE',cls:'ke',max:400},{k:'me',label:'الطاقة الميكانيكية ME',cls:'me',max:400}]);
+  function at(f){
+    const p=pointAt(f),a=pointAt(clamp(f-.01,0,1)),b=pointAt(clamp(f+.01,0,1));
+    const x=X0+p[0]*W,y=Y0-clamp(p[1],0,1)*HH,ang=Math.atan2(-(b[1]-a[1])*HH,(b[0]-a[0])*W)*180/Math.PI;
+    $('#l6-cart',host).setAttribute('transform','translate('+x.toFixed(1)+','+y.toFixed(1)+') rotate('+ang.toFixed(1)+')');
+    const pe=400*clamp(p[1],0,1),ke=400-pe;
+    upd({pe:pe,ke:ke,me:400});
+    $('#l6-p-o',host).textContent=Math.round(pe)+'+'+Math.round(ke);
+    $('#l6-phase',host).textContent='PE + KE = '+Math.round(pe)+' + '+Math.round(ke)+' = 400 J';
+    return ke;
+  }
+  P.addEventListener('input',()=>{explored();at(+P.value/1000)});at(0);
+  go.addEventListener('click',()=>{
+    if(playing)return;explored();playing=true;go.disabled=true;let f=0;P.value=0;
+    loop(dt=>{const ke=at(f);f+=dt*(.1+.42*Math.sqrt(ke/400));P.value=Math.round(f*1000);if(f>=1){at(1);P.value=1000;playing=false;go.disabled=false;return false}});
+  });
+}
+
+/* ---------- STATIONS ---------- */
+const ST=[
+ {id:'s1',title:'الشغل والطاقة',short:'القوة × المسافة = الشغل',lab:lab1,
+  labHint:'حرّك المنزلقين لتغيير القوة والمسافة، ثم اضغط «ادفع السيارة» وراقب قيمة الشغل.',
+  steps:[
+   {h:'ما الشغل؟',p:'عندما أدفع سيارة ألعاب يجلس فيها أخي فتتحرك مسافة باتجاه القوة، فإن قوة الدفع تبذل شغلاً على السيارة. الشغل والطاقة مفهومان مترابطان، ولكل منهما في لغة العلم معنى محدد.',term:[['الشغل','Work'],['الطاقة','Energy']]},
+   {h:'كيف نحسب الشغل؟',p:'يُحسب الشغل (W) بضرب القوة (F) في المسافة (S) التي تحركها الجسم باتجاه القوة. تُقاس القوة بالنيوتن (N) والمسافة بالمتر (m)، فتكون وحدة الشغل N.m وتسمى الجول (J).',extra:'<div class="eq">W = F · S</div><p>مثال: قوة مقدارها '+L('5 N')+' حرّكت جسماً مسافة '+L('2 m')+' باتجاهها، فالشغل = '+L('5 × 2 = 10 J')+'.</p>'},
+   {h:'الشغل ينقل الطاقة',p:'يُعد الشغل وسيلة لنقل الطاقة بين الأجسام. فالشغل المبذول على السيارة ينقل إليها طاقة حركية، والسيارة المتحركة يمكنها أن تدفع جسماً يعترض طريقها. لذا تُعرَّف الطاقة بأنها المقدرة على بذل الشغل، وتقاس بوحدة الشغل نفسها وهي الجول.',term:[['الطاقة','Energy']]}],
+  thinks:[{q:'كيف يمكنني نقل طاقة حركية إلى جسم ساكن؟',o:['أبذل شغلاً عليه، بأن أدفعه بقوة فيتحرك مسافة','أنظر إليه من بعيد','أترك الجسم دون أي قوة','أقيس وزنه فقط'],a:0,why:'الشغل وسيلة لنقل الطاقة. عندما تدفع الجسم فيتحرك، تنتقل إليه طاقة حركية.'},
+          {q:'قوة مقدارها 4 N حرّكت جسماً مسافة 3 m باتجاهها. ما الشغل المبذول؟',o:['7 J','12 J','1 J','12 N'],a:1,why:'W = F × S = 4 × 3 = 12 J.'}]},
+ {id:'s2',title:'طاقة الوضع الناشئة عن الجاذبية',short:'الدلو المعلّق في الرافعة',lab:lab2,
+  labHint:'غيّر كتلة الدلو وارتفاعه ولاحظ مستوى الطاقة المخزنة. ثم اتركه يسقط.',
+  steps:[
+   {h:'طاقة مخزنة في الجسم',p:'طاقة الوضع طاقة مخزنة في الجسم، ولها أشكال مختلفة. فالطاقة المخزنة في الجسم المرتفع عن سطح الأرض تسمى طاقة الوضع الناشئة عن الجاذبية الأرضية، لأن الجسم اكتسبها نتيجة وضعه في مكان معين بالنسبة إلى سطح الأرض.',term:[['طاقة الوضع الناشئة عن الجاذبية','Gravitational Potential Energy']]},
+   {h:'من ماذا يعتمد مقدارها؟',p:'يعتمد مقدارها على كتلة الجسم وارتفاعه الرأسي عن سطح الأرض، وتزداد بازدياد أي منهما. الدلو الثقيل المرفوع عالياً بالرافعة يخزن طاقة وضع كبيرة.',extra:'<div class="flow"><span class="chip pe">كتلة أكبر</span><span>أو</span><span class="chip pe">ارتفاع أكبر</span><span>←</span><span class="chip pe">طاقة وضع أكبر</span></div>'}],
+  thinks:[{q:'ما أثر زيادة ارتفاع الجسم عن سطح الأرض في طاقة الوضع المخزنة فيه؟',o:['تقل','تزداد','لا تتغير','تصبح صفراً'],a:1,why:'تزداد طاقة الوضع بازدياد الارتفاع الرأسي عن سطح الأرض.'},
+          {q:'جسمان لهما الارتفاع نفسه، كتلة الأول 2 kg وكتلة الثاني 6 kg. أيهما يخزن طاقة وضع أكبر؟',o:['الأول','الثاني','متساويان','لا يخزن أي منهما طاقة'],a:1,why:'عند تساوي الارتفاع تزداد طاقة الوضع بازدياد الكتلة، فالجسم الأثقل يخزن طاقة أكبر.'}]},
+ {id:'s3',title:'طاقة الوضع المرونية',short:'النابض بين الشد والضغط',lab:lab3,
+  labHint:'حرّك المنزلق لشد النابض أو ضغطه، ثم اضغط «أطلق النابض».',
+  steps:[
+   {h:'الأجسام المرنة',p:'الأجسام المرنة مثل النابض تخزن طاقة عند شدها أو ضغطها. تسمى هذه الطاقة طاقة الوضع المرونية.',term:[['طاقة الوضع المرونية','Elastic Potential Energy']]},
+   {h:'من ماذا يعتمد مقدارها؟',p:'تزداد طاقة الوضع المرونية بزيادة شد الجسم المرن أو ضغطه، وتعتمد على شكل الجسم وخصائصه. لذلك تُصنع النوابض والأربطة المطاطية بأشكال وحجوم مختلفة لتلائم الغرض الذي صُمّمت من أجله.',extra:'<div class="flow"><span class="chip ep">شد أكبر أو ضغط أكبر</span><span>←</span><span class="chip ep">طاقة مرونية أكبر</span></div>'}],
+  thinks:[{q:'ما أوجه التشابه والاختلاف بين طاقة الوضع الناشئة عن الجاذبية وطاقة الوضع المرونية؟',o:['كلتاهما طاقة وضع مخزنة، الأولى تعتمد على الكتلة والارتفاع والثانية على الشد أو الضغط وخصائص الجسم','كلتاهما تمتلكها الأجسام المتحركة فقط','الأولى طاقة حركية والثانية طاقة وضع','لا يوجد بينهما أي تشابه'],a:0,why:'كلتاهما طاقة مخزنة بسبب وضع الجسم أو شكله، لكن العوامل التي تعتمدان عليها مختلفة.'},
+          {q:'أي الأجسام الآتية تخزن طاقة وضع مرونية؟',o:['حجر على سطح الأرض','نابض مضغوط','سيارة تتحرك','دلو معلّق في الهواء'],a:1,why:'النابض المضغوط أو المشدود جسم مرن يخزن طاقة وضع مرونية.'}]},
+ {id:'s4',title:'الطاقة الحركية',short:'الكتلة والسرعة',lab:lab4,
+  labHint:'غيّر كتلة المركبة وسرعتها وراقب مستوى الطاقة الحركية.',
+  steps:[
+   {h:'طاقة الأجسام المتحركة',p:'الطاقة الحركية هي الطاقة التي تمتلكها الأجسام المتحركة، مثل الرياح والسيارات وغيرها.'},
+   {h:'من ماذا تعتمد؟',p:'تعتمد على كتلة الجسم وسرعته، إذ تزداد بزيادة أي منهما. فمثلاً تزداد الطاقة الحركية التي يمتلكها جسمي عندما أركض بسرعة أكبر.',extra:'<div class="flow"><span class="chip ke">كتلة أكبر</span><span>أو</span><span class="chip ke">سرعة أكبر</span><span>←</span><span class="chip ke">طاقة حركية أكبر</span></div>'}],
+  thinks:[{q:'ماذا يحدث للطاقة الحركية التي يمتلكها جسمي عندما أركض بسرعة أكبر؟',o:['تقل','تبقى ثابتة','تزداد','تتحول إلى طاقة مرونية'],a:2,why:'تزداد الطاقة الحركية بزيادة السرعة.'},
+          {q:'شاحنة وسيارة صغيرة تتحركان بالسرعة نفسها. أيهما تمتلك طاقة حركية أكبر؟',o:['السيارة الصغيرة','الشاحنة، لأن كتلتها أكبر','متساويتان','لا تمتلك أي منهما طاقة حركية'],a:1,why:'عند تساوي السرعة تزداد الطاقة الحركية بزيادة الكتلة.'}]},
+ {id:'s5',title:'تحولات الطاقة الميكانيكية',short:'الكرة والترامبولين',lab:lab5,
+  labHint:'اضغط «أسقط الكرة» أو حرّك شريط الزمن بنفسك، وراقب الأعمدة الأربعة.',
+  steps:[
+   {h:'الطاقة الميكانيكية',p:'الطاقة الميكانيكية هي مجموع طاقة الجسم الحركية وطاقة وضعه. ويمكن أن تتحول من شكل إلى آخر. ففي أثناء سقوط كرة من ارتفاع معين نحو سطح الأرض تتحول طاقة الوضع المخزنة فيها تدريجياً إلى طاقة حركية.',extra:'<div class="flow"><span class="chip pe">طاقة وضع</span><span>←</span><span class="chip ke">طاقة حركية</span></div>'},
+   {h:'من جسم إلى آخر',p:'يمكن أن تنتقل الطاقة الميكانيكية من جسم إلى آخر. عندما أضغط بقدمي على سطح الترامبولين المرن تُخزن فيه طاقة وضع مرونية. وعندما أبدأ بالحركة إلى الأعلى تتحرر الطاقة المخزنة في النابض وتتحول إلى طاقة حركية تنتقل إلى جسمي، فأتمكن من القفز عالياً في الهواء.',extra:'<div class="flow"><span class="chip ep">طاقة وضع مرونية</span><span>←</span><span class="chip ke">طاقة حركية</span><span>←</span><span>قفزة عالية</span></div>'}],
+  thinks:[{q:'عند سقوط كرة نحو الأرض تتحول طاقة وضعها تدريجياً إلى:',o:['طاقة مرونية','طاقة حركية','طاقة ساكنة','لا تتحول إلى شيء'],a:1,why:'كلما انخفضت الكرة قلّت طاقة وضعها وزادت طاقتها الحركية.'},
+          {q:'ماذا يحدث لطاقة الوضع المرونية المخزنة في الترامبولين عندما أبدأ بالحركة إلى الأعلى؟',o:['تتحرر وتتحول إلى طاقة حركية','تختفي تماماً','تتحول إلى طاقة وضع جاذبية فقط','تبقى مخزنة دون تغيير'],a:0,why:'تتحرر الطاقة المخزنة وتتحول إلى طاقة حركية تنتقل إلى الجسم فيقفز.'}]},
+ {id:'s6',title:'حفظ الطاقة الميكانيكية',short:'ME = PE + KE',lab:lab6,
+  labHint:'اسحب العربة على المسار أو أطلقها، وراقب مجموع PE و KE. ثم أكمل الجدول أسفل المختبر.',
+  steps:[
+   {h:'ME = PE + KE',p:'الطاقة الميكانيكية (ME) لجسم تساوي مجموع طاقة وضعه (PE) وطاقته الحركية (KE). تكون الطاقة الميكانيكية محفوظة عندما لا يتغير مقدارها.',term:[['حفظ الطاقة الميكانيكية','Conservation of Mechanical Energy']],extra:'<div class="eq">ME = PE + KE</div>'},
+   {h:'العربة على المسار',p:'عند أعلى نقطة تكون طاقة وضع العربة أكبر ما يمكن (400 J) وطاقتها الحركية صفراً. وكلما هبطت قلّت طاقة وضعها وزادت طاقتها الحركية بالمقدار نفسه، فيبقى المجموع 400 J.',extra:'<div class="flow"><span class="chip pe">400 J</span><span>+</span><span class="chip ke">0 J</span><span>=</span><span class="chip me">400 J</span></div><p>ثم: '+L('300 + 100')+'، ثم '+L('200 + 200')+'، ثم '+L('100 + 300')+'، ثم '+L('0 + 400')+'. المجموع دائماً '+L('400 J')+'.</p>'}],
+  thinks:[{q:'إذا كانت طاقة وضع جسم 20 J وطاقته الحركية 30 J، فما طاقته الميكانيكية؟',o:['10 J','50 J','600 J','20 J'],a:1,why:'ME = PE + KE = 20 + 30 = 50 J.'},
+          {q:'تكون الطاقة الميكانيكية لجسم محفوظة عندما:',o:['تزداد باستمرار','تنعدم','لا يتغير مقدارها','تتحول كلها إلى طاقة وضع'],a:2,why:'الطاقة الميكانيكية محفوظة عندما لا يتغير مقدارها، حتى لو تحولت من شكل إلى آخر.'}]}
+];
+
+/* ---------- EXAM ---------- */
+const EXAM=[
+ {t:'tf',q:'يساوي الشغل حاصل ضرب القوة في المسافة التي يتحركها الجسم باتجاه القوة.',o:['صح','خطأ'],a:0,why:'W = F × S.'},
+ {t:'num',q:'قوة مقدارها 6 N حرّكت جسماً مسافة 4 m باتجاهها. ما الشغل المبذول بوحدة الجول؟',a:24,unit:'J',why:'W = 6 × 4 = 24 J.'},
+ {t:'mcq',q:'وحدة قياس الشغل والطاقة هي:',o:['النيوتن (N)','المتر (m)','الجول (J)','الكيلوغرام (kg)'],a:2,why:'الشغل والطاقة يقاسان بالجول، وهو يساوي N.m.'},
+ {t:'mcq',q:'تُعرَّف الطاقة بأنها:',o:['المقدرة على بذل الشغل','القوة المؤثرة في الجسم','المسافة التي يقطعها الجسم','سرعة الجسم'],a:0,why:'الطاقة هي المقدرة على بذل الشغل.'},
+ {t:'mcq',q:'تسمى الطاقة المخزنة في جسم مرتفع عن سطح الأرض:',o:['الطاقة الحركية','طاقة الوضع المرونية','طاقة الوضع الناشئة عن الجاذبية','الطاقة الميكانيكية فقط'],a:2,why:'الجسم المرتفع يخزن طاقة وضع ناشئة عن الجاذبية الأرضية.'},
+ {t:'mcq',q:'جسمان على الارتفاع نفسه، كتلة الأول 2 kg وكتلة الثاني 6 kg. أيهما طاقة وضعه الناشئة عن الجاذبية أكبر؟',o:['الأول','الثاني','متساويتان','لا يمكن المقارنة'],a:1,why:'تزداد طاقة الوضع بزيادة الكتلة عند ثبات الارتفاع.'},
+ {t:'mcq',q:'عند ضغط نابض أو شدّه تُخزن فيه:',o:['طاقة حركية فقط','طاقة وضع مرونية','طاقة وضع ناشئة عن الجاذبية فقط','لا تُخزن فيه طاقة'],a:1,why:'النابض جسم مرن يخزن طاقة وضع مرونية عند شده أو ضغطه.'},
+ {t:'tf',q:'الطاقة الحركية للجسم لا تعتمد على سرعته.',o:['صح','خطأ'],a:1,why:'تعتمد الطاقة الحركية على الكتلة والسرعة، وتزداد بزيادة أي منهما.'},
+ {t:'mcq',q:'أي الأجسام الآتية تمتلك طاقة حركية؟',o:['كتاب ساكن على رف مرتفع','نابض مضغوط','سيارة تتحرك على الطريق','حجر ساكن على الأرض'],a:2,why:'الأجسام المتحركة تمتلك طاقة حركية.'},
+ {t:'mcq',q:'عند سقوط كرة نحو الأرض تتحول طاقة وضعها تدريجياً إلى:',o:['طاقة حركية','طاقة مرونية','طاقة ساكنة','لا تتحول'],a:0,why:'كلما سقطت الكرة قلّت طاقة وضعها وزادت طاقتها الحركية.'},
+ {t:'mcq',q:'عندما أبدأ بالحركة إلى الأعلى على الترامبولين، تتحول طاقة الوضع المرونية في النابض إلى:',o:['طاقة حركية','طاقة ضوئية','طاقة وضع جاذبية فقط','لا شيء'],a:0,why:'تتحرر الطاقة المخزنة وتتحول إلى طاقة حركية تنتقل إلى الجسم.'},
+ {t:'num',q:'طاقة وضع جسم 20 J وطاقته الحركية 30 J. ما طاقته الميكانيكية بوحدة الجول؟',a:50,unit:'J',why:'ME = PE + KE = 20 + 30 = 50 J.'},
+ {t:'num',q:'طاقة ميكانيكية محفوظة مقدارها 400 J، وطاقة وضع الجسم عند نقطة ما 150 J. كم طاقته الحركية بوحدة الجول؟',a:250,unit:'J',why:'KE = ME − PE = 400 − 150 = 250 J.'},
+ {t:'mcq',q:'عربة تبدأ من السكون عند أعلى المسار. طاقتها الحركية عند هذه النقطة:',o:['تساوي طاقتها الميكانيكية','تساوي صفراً','أكبر ما يمكن','تساوي طاقة وضعها'],a:1,why:'العربة ساكنة، فطاقتها الحركية صفر، وطاقتها الميكانيكية كلها طاقة وضع.'},
+ {t:'tf',q:'تكون الطاقة الميكانيكية محفوظة عندما لا يتغير مقدارها.',o:['صح','خطأ'],a:0,why:'هذا هو معنى حفظ الطاقة الميكانيكية.'}
+];
+
+/* ---------- question widget ---------- */
+function mountQuestion(host,q,opt){
+  let tries=0,done=false;
+  const order=q.t==='mcq'?shuffle(q.o.map((_,i)=>i)):(q.o?q.o.map((_,i)=>i):[]);
+  const body=q.t==='num'
+    ?'<div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" aria-label="إجابتك" class="numin"><b>'+(q.unit||'')+'</b><button class="btn primary sm chk" type="button">تحقق</button></div>'
+    :'<div class="opts">'+order.map(k=>'<button class="opt" type="button" data-k="'+k+'">'+q.o[k]+'</button>').join('')+'</div>';
+  host.innerHTML='<p class="q-text">'+q.q+'</p>'+body+'<div class="fb" aria-live="polite"></div>';
+  const fb=$('.fb',host);
+  function lock(){host.querySelectorAll('.opt,.chk,.numin').forEach(e=>e.disabled=true)}
+  function good(){fb.className='fb ok';fb.innerHTML='إجابة صحيحة. <span>'+q.why+'</span>'}
+  function showCorrect(){if(q.t!=='num'){const b=host.querySelector('.opt[data-k="'+q.a+'"]');b&&b.classList.add('ok')}}
+  function judge(val,btn){
+    tries++;const ok=q.t==='num'?Math.abs(val-q.a)<1e-9:val===q.a;
+    if(ok){done=true;lock();showCorrect();good();opt.onResult&&opt.onResult(true,tries===1)}
+    else if(opt.retry){fb.className='fb bad';fb.innerHTML='ليست صحيحة. فكّر مرة أخرى وجرّب من جديد.';if(btn){btn.classList.add('bad');btn.disabled=true}}
+    else{done=true;lock();if(btn)btn.classList.add('bad');showCorrect();fb.className='fb bad';fb.innerHTML=(q.t==='num'?'الإجابة الصحيحة: '+L(q.a+' '+(q.unit||''))+'. ':'')+'<span>'+q.why+'</span>';opt.onResult&&opt.onResult(false,false)}
+  }
+  if(q.t==='num'){
+    const inp=$('.numin',host),chk=$('.chk',host);
+    const go=()=>{const v=parseFloat(norm(inp.value));if(isNaN(v)){fb.className='fb bad';fb.textContent='اكتب رقماً أولاً.';return}judge(v)};
+    chk.addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    if(opt.solved){inp.value=q.a;lock();good()}
+  }else{
+    host.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(!done)judge(+b.dataset.k,b)}));
+    if(opt.solved){lock();showCorrect();good()}
+  }
+}
+
+/* ---------- screens ---------- */
+function showHome(){
+  runCleanups();
+  const first=Math.max(0,ST.findIndex(s=>!S.done[s.id]));
+  const coaster=coasterD(20,360,150,120);
+  const done=ST.filter(s=>S.done[s.id]).length;
+  app.innerHTML=
+  '<section class="card hero"><div><p class="eyebrow">العلوم · الصف السادس · الدرس الأول</p><h1>مغامرة الطاقة الميكانيكية</h1>'+
+   '<p class="lead">ست محطات تجريبية. في كل محطة تقرأ فكرة قصيرة، تجرّب بنفسك على الرسم التفاعلي، ثم تجيب عن أسئلة فكّر وتجمع نقاط الطاقة. وفي النهاية اختبار شامل للدرس.</p>'+
+   '<div class="cta"><button class="btn primary" id="go" type="button">'+(done?'تابع من المحطة '+(first+1):'ابدأ من المحطة الأولى')+'</button><button class="btn" id="goExam" type="button">الاختبار الشامل</button></div></div>'+
+   '<div class="hero-art"><svg viewBox="0 0 400 190" role="img" aria-label="مسار عربة مع أعمدة الطاقة">'+
+    '<path d="'+coaster+' L380,170 L20,170z" fill="var(--soft)"/><path d="'+coaster+'" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>'+
+    '<rect x="26" y="8" width="36" height="18" rx="5" fill="var(--me)" stroke="var(--ink)" stroke-width="2.5"/>'+
+    '<g transform="translate(300,20)"><rect x="0" y="0" width="22" height="64" rx="3" fill="var(--pe)"/><rect x="30" y="64" width="22" height="0" fill="var(--ke)"/><rect x="60" y="0" width="22" height="64" rx="3" fill="var(--me)"/>'+
+    '<text x="11" y="82" text-anchor="middle" fill="var(--ink2)" font-size="12" font-weight="700">PE</text><text x="41" y="82" text-anchor="middle" fill="var(--ink2)" font-size="12" font-weight="700">KE</text><text x="71" y="82" text-anchor="middle" fill="var(--ink2)" font-size="12" font-weight="700">ME</text></g></svg></div></section>'+
+  '<section class="card legend" aria-label="دليل الألوان"><div class="lg"><i class="sw pe"></i><div><b>الأزرق: طاقة الوضع (PE)</b><span>طاقة مخزنة بسبب الارتفاع</span></div></div>'+
+   '<div class="lg"><i class="sw ep"></i><div><b>البنفسجي: طاقة الوضع المرونية</b><span>طاقة مخزنة في نابض أو مطاط</span></div></div>'+
+   '<div class="lg"><i class="sw ke"></i><div><b>الأخضر: الطاقة الحركية (KE)</b><span>طاقة الأجسام المتحركة</span></div></div>'+
+   '<div class="lg"><i class="sw me"></i><div><b>الأحمر: الطاقة الميكانيكية (ME)</b><span>مجموع الوضع والحركية</span></div></div></section>'+
+  '<section><h2>خريطة المحطات</h2><div class="map">'+ST.map((s,i)=>
+   '<button class="stn'+(S.done[s.id]?' done':'')+'" type="button" data-i="'+i+'"><div class="stn-row"><span class="num">'+(i+1)+'</span>'+starsHtml(starsOf(s.id))+'</div><h3>'+s.title+'</h3><small>'+s.short+'</small><span class="tag">'+(S.done[s.id]?'مكتملة':S.explored[s.id]?'قيد الإنجاز':'لم تبدأ بعد')+'</span></button>').join('')+'</div></section>'+
+  '<section class="card"><div class="stn-row" style="flex-wrap:wrap;gap:12px"><div><h3>الاختبار الشامل</h3><p class="hint" style="margin:0">'+EXAM.length+' سؤالاً على كل محطات الدرس.'+(S.best?' أفضل نتيجة لك: '+L(S.best+'%'):'')+'</p></div><button class="btn primary" id="goExam2" type="button">ابدأ الاختبار</button></div></section>';
+  $('#go').onclick=()=>showStation(first);
+  $('#goExam').onclick=$('#goExam2').onclick=startExam;
+  app.querySelectorAll('.stn').forEach(b=>b.addEventListener('click',()=>showStation(+b.dataset.i)));
+  window.scrollTo(0,0);
+}
+
+function showStation(i){
+  runCleanups();const st=ST[i];let step=0;
+  app.innerHTML=
+  '<div class="crumbs"><button class="btn sm" id="back" type="button">الخريطة</button><span class="tag">المحطة '+(i+1)+' من '+ST.length+'</span><span id="stars"></span></div>'+
+  '<section class="card st-head"><span class="num">'+(i+1)+'</span><div><p class="eyebrow">'+st.short+'</p><h2>'+st.title+'</h2></div></section>'+
+  '<section class="card"><div class="sec-t"><span class="tg">اقرأ</span><h3>الفكرة</h3></div><div class="step-body" id="stepBody"></div><div class="stepper"><button class="btn sm" id="prev" type="button">السابق</button><div class="dots" id="dots"></div><button class="btn sm primary" id="next" type="button">التالي</button></div></section>'+
+  '<section class="card"><div class="sec-t"><span class="tg">جرّب</span><h3>المختبر التفاعلي</h3></div><p class="hint">'+st.labHint+'</p><div id="labHost"></div></section>'+
+  '<section class="card"><div class="sec-t"><span class="tg">فكّر</span><h3>أسئلة فكّر</h3></div><div id="thinks"></div></section>'+
+  '<div id="banner"></div>'+
+  '<div class="st-nav">'+(i>0?'<button class="btn" id="pv" type="button">المحطة السابقة</button>':'<span></span>')+
+   '<button class="btn primary" id="nx" type="button">'+(i<ST.length-1?'المحطة التالية':'إلى الاختبار الشامل')+'</button></div>';
+  const paintStars=()=>{$('#stars').innerHTML=starsHtml(starsOf(st.id))};paintStars();
+  function drawStep(){
+    const s=st.steps[step];
+    $('#stepBody').innerHTML='<h3>'+s.h+'</h3><p>'+s.p+'</p>'+(s.extra||'')+(s.term?'<div class="note">'+s.term.map(t=>'<span class="term">'+t[0]+' <i>'+t[1]+'</i></span>').join('')+'</div>':'');
+    $('#dots').innerHTML=st.steps.map((_,k)=>'<button class="dot'+(k===step?' on':'')+'" type="button" aria-label="الخطوة '+(k+1)+'" data-k="'+k+'"></button>').join('');
+    $('#dots').querySelectorAll('.dot').forEach(d=>d.addEventListener('click',()=>{step=+d.dataset.k;drawStep()}));
+    $('#prev').disabled=step===0;$('#next').disabled=step===st.steps.length-1;
+  }
+  $('#prev').onclick=()=>{if(step>0){step--;drawStep()}};
+  $('#next').onclick=()=>{if(step<st.steps.length-1){step++;drawStep()}};
+  drawStep();
+  const explored=()=>{if(S.explored[st.id])return;S.explored[st.id]=true;save();addPts(10,'+10 نقاط لأنك جرّبت المختبر');paintStars()};
+  st.lab($('#labHost'),explored);
+  function banner(){
+    if(!S.done[st.id]){$('#banner').innerHTML='';return}
+    $('#banner').innerHTML='<div class="banner"><div><b>أحسنت! أنهيت هذه المحطة.</b> نجومك: '+starsHtml(starsOf(st.id))+'</div></div>';
+  }
+  const th=$('#thinks');
+  st.thinks.forEach((q,qi)=>{
+    const d=document.createElement('div');d.className='q-block';th.appendChild(d);
+    const key=st.id+'-'+qi;
+    mountQuestion(d,q,{retry:true,solved:!!S.tdone[key],onResult:(ok,first)=>{
+      S.tdone[key]=true;
+      if(first)S.ft[st.id]=(S.ft[st.id]||0)+1;
+      addPts(first?10:5);
+      if(st.thinks.every((_,k)=>S.tdone[st.id+'-'+k]))S.done[st.id]=true;
+      save();paintStars();banner();
+    }});
+  });
+  banner();
+  $('#back').onclick=showHome;
+  const pv=$('#pv');if(pv)pv.onclick=()=>showStation(i-1);
+  $('#nx').onclick=()=>i<ST.length-1?showStation(i+1):startExam();
+  window.scrollTo(0,0);
+}
+
+/* station 6 extra: fill-in table from textbook activity */
+const origShow=showStation;
+function addTable(){
+  if(!$('#labHost'))return;
+  const rows=[['أ',100,null,0],['ب',null,50,50],['ج',null,75,25],['د',0,null,100]];
+  // rows: label, PE given, KE given, answer for the missing cell
+  const card=document.createElement('div');card.className='q-block';
+  card.innerHTML='<p class="q-text">تحدّي الجدول: الطاقة الميكانيكية للعربة ثابتة وتساوي '+L('100 J')+'. أكمل الخانات الناقصة.</p>'+
+   '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>الموقع</th><th>PE</th><th>KE</th><th>ME</th></tr></thead><tbody>'+
+   rows.map((r,k)=>'<tr><td>'+r[0]+'</td><td>'+(r[1]===null?'<input type="text" inputmode="decimal" data-k="'+k+'" aria-label="PE الموقع '+r[0]+'">':r[1]+' J')+'</td><td>'+(r[2]===null?'<input type="text" inputmode="decimal" data-k="'+k+'" aria-label="KE الموقع '+r[0]+'">':r[2]+' J')+'</td><td>100 J</td></tr>').join('')+
+   '</tbody></table></div><div class="btnrow"><button class="btn primary sm" id="tbChk" type="button">تحقق من الجدول</button></div><div class="fb" id="tbFb" aria-live="polite"></div>';
+  $('#labHost').parentNode.appendChild(card);
+  $('#tbChk').addEventListener('click',()=>{
+    let ok=0;
+    card.querySelectorAll('input').forEach(inp=>{
+      const k=+inp.dataset.k,v=parseFloat(norm(inp.value)),good=!isNaN(v)&&v===rows[k][3];
+      inp.parentNode.className=good?'cell-ok':'cell-bad';if(good)ok++;
+    });
+    const tot=card.querySelectorAll('input').length,fb=$('#tbFb');
+    if(ok===tot){fb.className='fb ok';fb.innerHTML='ممتاز! في كل موقع: <span>PE + KE = 100 J.</span>';if(!S.table){S.table=true;save();addPts(15,'+15 نقطة لإكمال الجدول')}}
+    else{fb.className='fb bad';fb.textContent='صحيح '+ok+' من '+tot+'. تذكّر أن PE + KE = 100 J.'}
+  });
+}
+showStation=function(i){origShow(i);if(i===5)addTable()};
+
+/* ---------- exam ---------- */
+let ex=null;
+function startExam(){
+  runCleanups();
+  ex={i:0,score:0,wrong:[]};
+  showQ();
+}
+function showQ(){
+  const q=EXAM[ex.i],n=EXAM.length;
+  app.innerHTML='<div class="crumbs"><button class="btn sm" id="back" type="button">الخريطة</button><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+ex.i+'"><i style="width:'+(ex.i/n*100)+'%"></i></div><span class="tag">السؤال '+(ex.i+1)+' من '+n+'</span></div>'+
+   '<section class="card"><div class="sec-t"><span class="tg">اختبار</span><h3>الاختبار الشامل</h3></div><div id="qhost"></div><div class="btnrow" id="qnext" hidden><button class="btn primary" id="qn" type="button">'+(ex.i===n-1?'عرض النتيجة':'السؤال التالي')+'</button></div></section>';
+  $('#back').onclick=showHome;
+  mountQuestion($('#qhost'),q,{retry:false,onResult:ok=>{
+    if(ok){ex.score++;toast('إجابة صحيحة')}else ex.wrong.push(q);
+    $('#qnext').hidden=false;$('#qn').focus();
+  }});
+  $('#qn').onclick=()=>{ex.i++;ex.i<n?showQ():showResult()};
+  window.scrollTo(0,0);
+}
+function showResult(){
+  const n=EXAM.length,pct=Math.round(ex.score/n*100),st=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  const prevBest=S.best;if(pct>S.best)S.best=pct;save();
+  const msg=pct>=90?'عمل رائع! أتقنت الدرس.':pct>=70?'جيد جداً. راجع الأسئلة التي أخطأت فيها.':pct>=50?'بداية جيدة. أعد المحطات التي تحتاج مراجعة.':'لا بأس. ارجع إلى المحطات وجرّب المختبرات مرة أخرى.';
+  if(pct>=70&&pct>prevBest)addPts(30,'+30 نقطة لنتيجتك في الاختبار');
+  app.innerHTML='<section class="card result"><p class="eyebrow">نتيجة الاختبار الشامل</p>'+starsHtml(st).replace('class="stars"','class="stars" style="gap:6px"')+
+   '<div class="score">'+ex.score+' / '+n+'</div><p class="lead" style="text-align:center">'+msg+' ('+L(pct+'%')+')</p>'+
+   '<div class="cta" style="justify-content:center"><button class="btn primary" id="again" type="button">أعد الاختبار</button><button class="btn" id="home" type="button">إلى الخريطة</button></div>'+
+   (ex.wrong.length?'<h3 style="margin-top:10px">راجع هذه الأسئلة</h3><div class="review">'+ex.wrong.map(q=>'<div class="rv"><b>'+q.q+'</b><span>الإجابة الصحيحة: '+(q.t==='num'?L(q.a+' '+q.unit):q.o[q.a])+'. '+q.why+'</span></div>').join('')+'</div>':'')+'</section>';
+  $('#again').onclick=startExam;$('#home').onclick=showHome;
+  window.scrollTo(0,0);
+}
+
+$('#homeBtn').addEventListener('click',showHome);
+paintPts();showHome();
+})();
+</script>
+
+</body></html>
